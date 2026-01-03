@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akshaya Admin Panel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --dark-blue: #002855;
+      --primary-blue: #0077b6;
+      --secondary-blue: #00b4d8;
+      --light-blue: #caf0f8;
+      --card-bg: #ffffff;
+      --text-dark: #1b1b1b;
+      --shadow: rgba(0, 0, 0, 0.15);
+      --gradient: linear-gradient(135deg, #0077b6, #00b4d8, #90e0ef);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      background: linear-gradient(120deg, #f0f4f8, #e6f1ff);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--dark-blue);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 25px 15px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(90deg, #003566, #001d3d);
+    }
+
+    .sidebar-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .welcome-admin {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #dceeff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .welcome-admin i {
+      color: #fff;
+      animation: rotateUser 4s linear infinite;
+    }
+
+    @keyframes rotateUser {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .nav-links {
+      flex-grow: 1;
+      padding: 20px 10px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #dceeff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 15px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: var(--secondary-blue);
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .sidebar-footer {
+      padding: 12px;
+      font-size: 13px;
+      background: #001d3d;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 260px;
+      flex: 1;
+      padding: 40px 60px;
+      min-height: 100vh;
+      background: #f9fcff;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      margin-bottom: 25px;
+      border-bottom: 3px solid var(--primary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h2 {
+      font-size: 30px;
+      color: var(--dark-blue);
+      font-weight: 700;
+    }
+
+    /* Dashboard Cards */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 6px 16px var(--shadow);
+      transition: all 0.4s ease;
+      border-top: 5px solid var(--secondary-blue);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0%, rgba(0, 180, 216, 0.05) 100%);
+      z-index: 0;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .card i {
+      font-size: 40px;
+      color: var(--primary-blue);
+      margin-bottom: 15px;
+      transition: color 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card:hover i {
+      color: var(--dark-blue);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #002855;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card .count {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin: 10px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card.total { border-top-color: #0077b6; }
+    .card.pending { border-top-color: #ffc107; }
+    .card.processing { border-top-color: #17a2b8; }
+    .card.completed { border-top-color: #28a745; }
+    .card.rejected { border-top-color: #dc3545; }
+    .card.users { border-top-color: #6f42c1; }
+    .card.revenue { border-top-color: #fd7e14; }
+
+    /* Vision & Mission Section */
+    .vision-mission {
+      margin-top: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .vision-box, .mission-box {
+      flex: 1 1 400px;
+      background: var(--gradient);
+      color: #fff;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 20px rgba(0, 119, 182, 0.4);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      animation: float 3s ease-in-out infinite alternate;
+    }
+
+    .vision-box::before, .mission-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.15);
+      clip-path: circle(0% at 0 0);
+      transition: clip-path 0.6s ease;
+    }
+
+    .vision-box:hover::before, .mission-box:hover::before {
+      clip-path: circle(150% at 0 0);
+    }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-10px); }
+    }
+
+    .vision-box h3, .mission-box h3 {
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .vision-box p, .mission-box p {
+      font-size: 16px;
+      color: #f7f7f7;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 15px;
+      color: #333;
+      padding-top: 15px;
+      border-top: 2px solid var(--light-blue);
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Akshaya Admin</h2>
+      <div class="welcome-admin">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Welcome Admin</span>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="/temp/admin_home/" class=""><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="/service/service_adminview/"><i class="fa-solid fa-gear"></i> Services</a>
+      <a href="/staff/view_staff/"><i class="fa-solid fa-users"></i> Staff</a>
+      <a href="/payment/viewAllPaymentByAdmin"><i class="fa-solid fa-credit-card"></i> Payments</a>
+      <a href="{% url 'view_feedback' %}"><i class="fa-solid fa-star"></i> Feedbacks</a>
+      <a href="http://127.0.0.1:8000/" onclick="return confirm('Are you sure you want to logout?');"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>© 2025 Akshaya Admin Panel</p>
+    </div>
+  </div>
+
+  <!-- Main -->
+  {% block content %}
+  <div class="main">
+    <div class="header">
+      <h2>Dashboard</h2>
+    </div>
+
+    <div class="dashboard-grid">
+      <a href="/requested_service/admin_view_requests/" class="card total">
+        <i class="fa-solid fa-file-lines"></i>
+        <div class="count">{{ total_applications }}</div>
+        <h3>Total Applications</h3>
+        <p>All service requests</p>
+      </a>
+      <a href="/requested_service/admin_view_requests/?status=pending" class="card pending">
+        <i class="fa-solid fa-clock"></i>
+        <div class="count">{{ pending_applications }}</div>
+        <h3>Pending</h3>
+        <p>Awaiting approval</p>
+      </a>
+      <a href="/requested_service/admin_view_requests/?status=processing" class="card processing">
+        <i class="fa-solid fa-spinner"></i>
+        <div class="count">{{ processing_applications }}</div>
+        <h3>Processing</h3>
+        <p>Currently being processed</p>
+      </a>
+      <a href="/requested_service/admin_view_requests/?status=completed" class="card completed">
+        <i class="fa-solid fa-circle-check"></i>
+        <div class="count">{{ completed_applications }}</div>
+        <h3>Completed</h3>
+        <p>Successfully finished</p>
+      </a>
+      <a href="/requested_service/admin_view_requests/?status=rejected" class="card rejected">
+        <i class="fa-solid fa-circle-xmark"></i>
+        <div class="count">{{ rejected_applications }}</div>
+        <h3>Rejected</h3>
+        <p>Applications declined</p>
+      </a>
+      <a href="/temp/view_all_users/" class="card users">
+        <i class="fa-solid fa-users"></i>
+        <div class="count">{{ total_users }}</div>
+        <h3>Total Users</h3>
+        <p>Registered citizens</p>
+      </a>
+      <a href="/payment/viewAllPaymentByAdmin/" class="card revenue">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <div class="count">₹{{ total_revenue }}</div>
+        <h3>Total Revenue</h3>
+        <p>Payment collected</p>
+      </a>
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="vision-mission">
+      <div class="vision-box">
+        <h3>Vision</h3>
+        <p>To create a fully digital and inclusive society where every citizen can access government services easily, promoting transparency and digital literacy.</p>
+      </div>
+      <div class="mission-box">
+        <h3>Mission</h3>
+        <p>Deliver fast, secure, and reliable online services to all citizens of Kerala while promoting digital literacy and efficiency in governance.</p>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <p>Akshaya Admin Panel © 2025 | Designed for Kerala e-Governance</p>
+    </div>
+  </div>
+  {% endblock %}
+</body>
+</html>

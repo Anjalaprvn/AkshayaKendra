@@ -1,0 +1,310 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #0b3d91;
+        --card-bg: #fff;
+        --shadow: rgba(0,0,0,0.12);
+        --success: #28a745;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+                    url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=2070&q=80') no-repeat center center fixed;
+        background-size: cover;
+        margin: 0;
+        padding-bottom: 100px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Header */
+    .header {
+        background: var(--primary);
+        color: #fff;
+        padding: 20px;
+        border-radius: 0 0 10px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 10px var(--shadow);
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Logout Button */
+    .logout-btn {
+        color: #fff;
+        font-size: 22px;
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.1);
+    }
+
+    /* Welcome Image */
+    .welcome-container {
+        position: relative;
+        margin: 20px 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px var(--shadow);
+    }
+
+    .welcome-container img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .welcome-text {
+        position: absolute;
+        top: 50%;
+        right: 30px;
+        transform: translateY(-50%);
+        color: #fff;
+        text-align: right;
+        max-width: 40%;
+        background: rgba(11,61,145,0.8);
+        padding: 20px;
+        border-radius: 8px;
+        text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+    }
+
+    /* Summary Cards */
+    .summary-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 6px 20px var(--shadow);
+        text-align: center;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+    }
+
+    .card i {
+        font-size: 32px;
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+
+    .card h3 {
+        margin: 0 0 10px 0;
+        font-size: 16px;
+        color: #555;
+        font-weight: 600;
+    }
+
+    .card p {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0;
+        color: var(--primary);
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px var(--shadow);
+    }
+
+    /* Quick Actions */
+    .actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .action-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 6px 20px var(--shadow);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+
+    .action-card i {
+        font-size: 32px;
+        margin-bottom: 12px;
+        color: var(--primary);
+    }
+
+    .action-card:hover {
+        background: var(--primary);
+        color: #fff;
+        transform: translateY(-5px);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #fff;
+        box-shadow: 0 8px 25px var(--shadow);
+        border-radius: 40px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        width: 90%;
+        max-width: 450px;
+        padding: 12px 0;
+        z-index: 1000;
+    }
+
+    .nav-item {
+        flex: 1;
+        text-align: center;
+        color: #666;
+        font-size: 13px;
+        border-radius: 30px;
+        cursor: pointer;
+    }
+
+    .nav-item i {
+        display: block;
+        font-size: 22px;
+        margin-bottom: 4px;
+        color: #555;
+    }
+
+    .nav-item.active {
+        background: rgba(0,0,0,0.05);
+        color: #000;
+    }
+
+    .nav-item.active i,
+    .nav-item.active span {
+        color: #000;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1><i class="fas fa-chart-line"></i> Staff Dashboard</h1>
+
+        <!-- Logout Icon with Confirmation -->
+        <a href="http://127.0.0.1:8000/" class="logout-btn" title="Logout" onclick="return confirmLogout();">
+            <i class="fas fa-sign-out-alt"></i>
+        </a>
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="welcome-container">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2074&q=80" alt="Welcome Image">
+        <div class="welcome-text">
+            <h2>Welcome {{ staff.firstname }}!</h2>
+            <p>Check your tasks, upload documents, and manage your dashboard efficiently.</p>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+        <a href="/requested_service/staff_requests/" class="card">
+            <i class="fas fa-tasks"></i>
+            <h3>Pending Requests</h3>
+            <p>{{ req_count }}</p>
+        </a>
+
+        <a href="/accepted_service/commited_work/" class="card">
+            <i class="fas fa-briefcase"></i>
+            <h3>Committed Works</h3>
+            <p>{{ accepted_count }}</p>
+        </a>
+
+        <a href="/accepted_service/view_completed_work/" class="card">
+            <i class="fas fa-check-circle"></i>
+            <h3>Completed Works</h3>
+            <p>{{ completed }}</p>
+        </a>
+        
+        <a href="/temp/rejected_applications/" class="card">
+            <i class="fas fa-times-circle"></i>
+            <h3>Rejected Applications</h3>
+            <p>{{ rejected_count }}</p>
+        </a>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="actions">
+        <div class="action-card" onclick="window.location.href='/output_document/postOutputDocByStaff/'">
+            <i class="fas fa-upload"></i>
+            <p>Upload Documents</p>
+        </div>
+
+        <div class="action-card" onclick="window.location.href='/output_document/viewUploadedFilesStaff/'">
+            <i class="fas fa-folder-open"></i>
+            <p>View My Uploads</p>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+    <div class="nav-item active" onclick="window.location.href='/temp/staff_home/'">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </div>
+
+    <div class="nav-item" onclick="window.location.href='/requested_service/staff_requests/'">
+        <i class="fas fa-tasks"></i>
+        <span>Requests</span>
+    </div>
+
+    <div class="nav-item" onclick="window.location.href='{% url 'staffProfile' %}'">
+        <i class="fas fa-user-circle"></i>
+        <span>Profile</span>
+    </div>
+</div>
+
+<!-- Confirmation Script -->
+<script>
+function confirmLogout() {
+    return confirm("Are you sure you want to logout?");
+}
+</script>
+
+</body>
+</html>

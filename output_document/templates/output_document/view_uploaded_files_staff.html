@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Uploaded Files</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #003366;
+    --text-color: #fff;
+    --success: #28a745;
+    --warning: #ffc107;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #e6f0ff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--primary);
+    color: var(--text-color);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+header i {
+    cursor: pointer;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.page-heading {
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stats-card {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stats-card i {
+    font-size: 32px;
+    color: var(--primary);
+}
+
+.stats-card .info h3 {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.stats-card .info p {
+    margin: 5px 0 0 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.documents-container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table thead {
+    background: var(--primary);
+    color: #fff;
+}
+
+table thead th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: background 0.2s;
+}
+
+table tbody tr:hover {
+    background: #f5f5f5;
+}
+
+table tbody td {
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #333;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-success {
+    background: var(--success);
+    color: #fff;
+}
+
+.badge-warning {
+    background: var(--warning);
+    color: #333;
+}
+
+.no-data {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666;
+}
+
+.no-data i {
+    font-size: 64px;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.no-data p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.btn {
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #002244;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #333;
+}
+
+.btn-warning:hover {
+    background: #e0a800;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: #fff;
+}
+
+.btn-info:hover {
+    background: #138496;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.search-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.search-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-search {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-search:hover {
+    background: #002244;
+}
+
+.btn-reset {
+    background: #6c757d;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s;
+}
+
+.btn-reset:hover {
+    background: #5a6268;
+}
+
+footer {
+    background-color: var(--primary);
+    color: var(--text-color);
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    table thead {
+        display: none;
+    }
+    
+    table tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 10px;
+    }
+    
+    table tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    table tbody td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: var(--primary);
+        min-width: 120px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <i class="fas fa-arrow-left" onclick="window.location.href='/temp/staff_home/'"></i>
+    <h1>My Uploaded Files</h1>
+</header>
+
+<main>
+    <h2 class="page-heading">
+        <i class="fas fa-file-upload"></i>
+        Uploaded Documents
+    </h2>
+
+    <div class="stats-card">
+        <i class="fas fa-folder-open"></i>
+        <div class="info">
+            <h3>Total Uploaded Files</h3>
+            <p>{{ documents.count }}</p>
+        </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="search-container">
+        <form method="GET" action="" class="search-form">
+            <div class="form-group">
+                <label for="search">
+                    <i class="fas fa-search"></i> Search
+                </label>
+                <input type="text" 
+                       id="search" 
+                       name="search" 
+                       placeholder="App ID, Service, Customer..." 
+                       value="{{ search_query }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="doc_type">
+                    <i class="fas fa-file"></i> Document Type
+                </label>
+                <input type="text" 
+                       id="doc_type" 
+                       name="doc_type" 
+                       placeholder="Document type..." 
+                       value="{{ doc_type_filter }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="date">
+                    <i class="fas fa-calendar"></i> Upload Date
+                </label>
+                <input type="date" 
+                       id="date" 
+                       name="date" 
+                       value="{{ date_filter }}">
+            </div>
+            
+            <div class="form-group">
+                <label>&nbsp;</label>
+                <div class="search-buttons">
+                    <button type="submit" class="btn-search">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <a href="/output_document/viewUploadedFilesStaff/" class="btn-reset">
+                        <i class="fas fa-redo"></i> Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="documents-container">
+        {% if documents %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Application ID</th>
+                        <th>Service Type</th>
+                        <th>Customer</th>
+                        <th>Document Type</th>
+                        <th>Uploaded Date</th>
+                        <th>Document</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Output Documents (from output_document upload) -->
+                    {% for doc in documents %}
+                    <tr>
+                        <td data-label="#">{{ forloop.counter }}</td>
+                        <td data-label="Application ID">{{ doc.application_id }}</td>
+                        <td data-label="Service Type">
+                            {% if doc.requested_service %}
+                                {{ doc.requested_service.service.service_type }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td data-label="Customer">
+                            {% if doc.requested_service %}
+                                {{ doc.requested_service.user.firstname }} {{ doc.requested_service.user.lastname }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td data-label="Document Type">{{ doc.doc_type }}</td>
+                        <td data-label="Uploaded Date">{{ doc.uploaded_date|date:"M d, Y h:i A" }}</td>
+                        <td data-label="Document">
+                            <a href="{% url 'view_uploaded_file' doc.output_doc_id %}" target="_blank" 
+                               style="color: #007bff; text-decoration: none; font-weight: bold;">
+                                <i class="fas fa-file-pdf"></i> {{ doc.doc }}
+                            </a>
+                        </td>
+                        <td data-label="Action">
+                            <div class="action-buttons">
+                                <a href="{% url 'view_uploaded_file' doc.output_doc_id %}" target="_blank" 
+                                   class="btn btn-info" title="View File">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'view_document_detail' doc.output_doc_id %}" 
+                                   class="btn btn-primary" title="View Details">
+                                    <i class="fas fa-info-circle"></i>
+                                </a>
+                                <a href="{% url 'edit_document' doc.output_doc_id %}" 
+                                   class="btn btn-warning" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'delete_document' doc.output_doc_id %}" 
+                                   class="btn btn-danger" title="Delete" 
+                                   onclick="return confirm('Are you sure you want to delete this document?');">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="no-data">
+            <i class="fas fa-inbox"></i>
+            <p>No uploaded files found</p>
+            <p style="font-size: 14px; color: #999;">You haven't uploaded any documents yet.</p>
+            <br>
+            <a href="/output_document/postOutputDocByStaff/" class="btn btn-primary">
+                <i class="fas fa-upload"></i> Upload Document
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</main>
+
+<footer>
+    &copy; 2025 Akshaya Center - Document Management Portal
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Request Details</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: url("https://tse1.mm.bing.net/th/id/OIP.bjKHhUKkprhuZAIE2VH7_wHaFj?pid=Api&P=0&h=180") no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+        min-height: 100vh;
+    }
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        backdrop-filter: blur(10px);
+        background: rgba(0,0,0,0.25);
+        z-index: 0;
+    }
+    header, main, footer { position: relative; z-index: 1; }
+    
+    header {
+        background-color: rgba(13, 74, 135, 0.95);
+        color: white;
+        padding: 25px 30px;
+        display: flex;
+        align-items: center;
+        font-size: 24px;
+        font-weight: bold;
+    }
+    header a { color: white; margin-right: 20px; font-size: 20px; text-decoration: none; }
+    header a:hover { color: #ffcc00; }
+
+    main {
+        max-width: 900px;
+        width: 95%;
+        margin: 30px auto;
+        background: rgba(255,255,255,0.95);
+        padding: 30px 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    h2 { color: #0d4a87; margin-bottom: 20px; text-align: center; }
+
+    .details { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+    .details div {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-bottom: 1px solid #cce0ff;
+        font-size: 15px;
+    }
+    .details div span.label { font-weight: bold; color: #0d4a87; }
+    .details div span.value { color: #333; }
+
+    /* Documents */
+    .documents { margin-top: 10px; }
+    .documents h3 { color: #0d4a87; margin-bottom: 10px; font-size: 18px; }
+    .documents ul { list-style: none; padding: 0; }
+    .documents li {
+        background: #f5f9ff;
+        margin-bottom: 10px;
+        padding: 10px 14px;
+        border-radius: 6px;
+        border: 1px solid #cce0ff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .documents li a {
+        text-decoration: none;
+        color: #0d4a87;
+        font-weight: bold;
+    }
+    .documents li a:hover { text-decoration: underline; }
+    .documents li i { color: #0d4a87; margin-right: 8px; }
+
+    footer {
+        background-color: rgba(13, 74, 135, 0.95);
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 16px;
+        margin-top: 30px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="/temp/staff_home/" class="fas fa-arrow-left" style="cursor: pointer;"></a>
+    Application Details
+</header>
+
+<main>
+    <h2>Application Form</h2>
+
+    <div class="details">
+        <div><span class="label">Application ID:</span> <span class="value">{{ Req.application_id }}</span></div>
+        <div><span class="label">User ID:</span> <span class="value">{{ Req.user_id }}</span></div>
+        <div><span class="label">User Name:</span> <span class="value">{{ Req.user_name }}</span></div>
+        <div><span class="label">Service Type:</span> <span class="value">{{ Req.service_type }}</span></div>
+        <div><span class="label">Submission Date:</span> <span class="value">{{ Req.date }}</span></div>
+        <div><span class="label">Description:</span> <span class="value">{{ Req.description }}</span></div>
+    </div>
+
+    <div class="documents">
+        <h3><i class="fa fa-file"></i> Uploaded Documents</h3>
+        <ul>
+            {% for doc in Req.documents.all %}
+            <li>
+                <span><i class="fa fa-paperclip"></i>{{ doc.file.name }}</span>
+                <a href="{{ doc.file.url }}" download><i class="fa fa-download"></i> Download</a>
+            </li>
+            {% empty %}
+            <li>No documents uploaded.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</main>
+
+<footer>© 2025 Government Services. All Rights Reserved.</footer>
+
+</body>
+</html>

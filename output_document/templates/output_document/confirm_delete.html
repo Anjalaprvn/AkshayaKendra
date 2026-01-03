@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #003366;
+    --danger: #dc3545;
+    --text-color: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f0ff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header, footer {
+    background-color: var(--primary);
+    color: var(--text-color);
+    padding: 15px 20px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+}
+
+header i {
+    cursor: pointer;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.delete-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.warning-icon {
+    font-size: 80px;
+    color: var(--danger);
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: var(--danger);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.document-info {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin: 20px 0;
+    border-left: 4px solid var(--danger);
+    text-align: left;
+}
+
+.document-info .item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.document-info .item:last-child {
+    border-bottom: none;
+}
+
+.document-info .label {
+    font-weight: bold;
+    color: #666;
+}
+
+.document-info .value {
+    color: #333;
+}
+
+.warning-text {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+footer {
+    text-align: center;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <i class="fas fa-arrow-left" onclick="window.location.href='/output_document/viewUploadedFilesStaff/'"></i>
+    <h1>Delete Document</h1>
+</header>
+
+<main>
+    <div class="delete-card">
+        <div class="warning-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+
+        <h2>Confirm Deletion</h2>
+
+        <p class="warning-text">
+            Are you sure you want to delete this document? This action cannot be undone.
+        </p>
+
+        <div class="document-info">
+            <div class="item">
+                <span class="label">Document ID:</span>
+                <span class="value">#{{ document.output_doc_id }}</span>
+            </div>
+            <div class="item">
+                <span class="label">Application ID:</span>
+                <span class="value">#{{ document.application_id }}</span>
+            </div>
+            <div class="item">
+                <span class="label">Document Type:</span>
+                <span class="value">{{ document.doc_type }}</span>
+            </div>
+            <div class="item">
+                <span class="label">Uploaded Date:</span>
+                <span class="value">{{ document.uploaded_date|date:"M d, Y h:i A" }}</span>
+            </div>
+            <div class="item">
+                <span class="label">Document File:</span>
+                <span class="value">{{ document.doc }}</span>
+            </div>
+        </div>
+
+        <form method="POST" style="display: inline;">
+            {% csrf_token %}
+            <div class="button-group">
+                <a href="/output_document/viewUploadedFilesStaff/" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Yes, Delete Document
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer>
+    &copy; 2025 Document Management Portal
+</footer>
+
+</body>
+</html>

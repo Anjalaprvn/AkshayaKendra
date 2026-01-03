@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akshaya Smart - Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Arial", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("https://wallpaperaccess.com/full/2675398.jpg") no-repeat center center/cover;
+      filter: blur(12px) brightness(0.9);
+      z-index: -1;
+    }
+
+    /* Back Arrow */
+    .page-back-arrow {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    .page-back-arrow svg path {
+      stroke: white;
+      stroke-width: 4; /* thicker, bold look */
+    }
+
+    .container {
+      width: 85%;
+      max-width: 900px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .left-section {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-right: 1px solid #e0e0e0;
+      background: #fff;
+      text-align: center;
+    }
+
+    .left-section h2 {
+      color: #0066cc;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .left-section img {
+      max-width: 100px;
+      margin: 0 auto 30px;
+      display: block;
+    }
+
+    form {
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .input-box {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #004c99;
+    }
+
+    .links {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .links a {
+      color: #0066cc;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .right-section {
+      flex: 1.2;
+      padding: 40px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: url("https://images.unsplash.com/photo-1557683316-973673baf926?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80") no-repeat center center/cover;
+    }
+
+    .right-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 70, 140, 0.7);
+      z-index: 0;
+    }
+
+    .right-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .right-section h3 {
+      color: #fff;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .partners {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .partners img {
+      max-width: 120px;
+      margin: auto;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .right-section p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #f1f1f1;
+    }
+
+    .footer {
+      width: 100%;
+      padding: 12px;
+      background: #0066cc;
+      color: white;
+      text-align: center;
+      font-size: 0.9rem;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      .left-section, .right-section {
+        border: none;
+        padding: 20px;
+      }
+      .links {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .page-back-arrow {
+        top: 10px;
+        left: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back arrow -->
+  <a href="http://127.0.0.1:8000/" class="page-back-arrow">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M15 18L9 12L15 6" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+
+  <div class="container">
+    <!-- Left Section -->
+    <div class="left-section">
+      <h2>Login</h2>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.07fgueY9nxfbGb8SJtiBzAHaHa?pid=Api&P=0&h=180" alt="Akshaya Logo">
+
+      <!-- Django form -->
+      <form method="post" action="/login/login/">
+        {% csrf_token %}
+        <div class="input-box">
+          <input input type="text" name="username" placeholder="username" required>
+        </div>
+        <div class="input-box">
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+
+        <div class="links">
+          <a href="#">Forgot Password?</a>
+          <a href="/user/register_user/">New user? Register</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right-section">
+      <div class="right-content">
+        <h3>Our Partners & Initiatives</h3>
+        <div class="partners">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.Pc7-DG4_4UHPZOOxA9Yx_AHaEc?pid=Api&P=0&h=180" alt="Akshaya">
+          <img src="https://i.pinimg.com/600x315/8a/29/e2/8a29e29c9a4dc98e6faae1568012f729.jpg" alt="CSC">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.meiPVHWajT-DhAeGKqMxGwHaD5?pid=Api&P=0&h=180" alt="Kerala IT Mission">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.V_wFMNxqlmbwN-rYvevqUQHaD8?pid=Api&P=0&h=180" alt="Digital India">
+        </div>
+        <p>
+          Akshaya is a landmark e-governance project by Kerala State IT Mission in Kerala,
+          providing a range of citizen services through its extensive network of centers.
+          In collaboration with partners like Common Service Centres (CSC), and Digital India,
+          we are committed to bridging the digital divide and empowering every citizen.
+        </p>
+        <div class="footer">
+          Where Service Meets Smart Management - Contact Support: +91 9048221386
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

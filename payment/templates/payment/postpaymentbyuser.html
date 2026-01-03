@@ -1,0 +1,527 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Gateway - Akshaya Services</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .payment-container {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 20px rgba(0,0,0,0.1);
+    padding: 30px;
+    max-width: 600px;
+    margin: 20px auto;
+  }
+
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-weight: bold;
+    color: #004080;
+  }
+
+  .fees {
+    margin-bottom: 30px;
+  }
+  .fee-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .fee-item.total {
+    font-weight: bold;
+    font-size: 1.1em;
+    border-top: 1px solid #004080;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .payment-methods {
+    margin-top: 20px;
+  }
+
+  .method-box {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+  }
+  .method-box:hover {
+    border-color: #3498db;
+    background-color: #e8f4fc;
+  }
+  .method-box.selected {
+    border-color: #3498db;
+    background-color: #e0f2ff;
+  }
+
+  .method-title {
+    font-weight: bold;
+    color: #004080;
+  }
+
+  .hidden-details {
+    display: none;
+    margin-top: 10px;
+    padding-left: 10px;
+  }
+
+  .form-error {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+  }
+
+  input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+
+  input.error {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+  }
+
+  .pay-button {
+    background: #004080;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    transition: all 0.3s;
+  }
+
+  .pay-button:disabled {
+    background: #a0a0a0;
+    cursor: not-allowed;
+  }
+
+  .pay-button:not(:disabled):hover {
+    background: #002f5c;
+  }
+
+  .header {
+    background: #004080;
+    color: white;
+    padding: 15px 20px;
+    margin: -30px -30px 30px -30px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .header a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+
+  .header a:hover {
+    transform: translateX(-3px);
+  }
+
+  .header h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  /* Processing overlay */
+  .processing-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .processing-overlay.show {
+    display: flex;
+  }
+
+  .processing-content {
+    background: white;
+    padding: 40px 60px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #004080;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #28a745;
+    margin: 0 auto 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-icon.show {
+    display: flex;
+  }
+
+  .success-icon i {
+    color: white;
+    font-size: 40px;
+  }
+
+  .processing-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #004080;
+    margin-bottom: 10px;
+  }
+
+  .processing-subtext {
+    font-size: 14px;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<div class="payment-container">
+  <div class="header">
+    <a href="http://127.0.0.1:8000/requested_service/post_serviceRequest"><i class="fas fa-arrow-left"></i></a>
+    <h2><i class="fas fa-credit-card"></i> Payment Gateway</h2>
+  </div>
+
+  <form method="POST" action="{% url 'postpaymentbyuser' id=r.application_id %}" id="paymentForm">
+    {% csrf_token %}
+
+    <div class="form-header">
+      <div>Application ID: <span id="application-no">{{ r.application_id }}</span></div>
+      <div>Service: <span style="color: #0066cc;">{{ service.service_type }}</span></div>
+    </div>
+
+    <div class="fees">
+      <div class="fee-item">Application Fee: <span>₹{{ service.application_fee }}</span></div>
+      <div class="fee-item">Service Fee: <span>₹{{ service.service_fee }}</span></div>
+      <div class="fee-item total">Total Amount: <span>₹{{ service.total_fee }}</span></div>
+    </div>
+
+    <div class="payment-methods">
+      <input type="hidden" name="payment_method" id="payment_method_input">
+
+      <div class="method-box" data-method="upi">
+        <div class="method-title">UPI Payment</div>
+      </div>
+      <div id="upi-details" class="hidden-details">
+        <input type="text" name="upi_id" placeholder="Enter UPI ID (name@upi)" id="upi_id">
+        <div class="form-error" id="upi_error">Please enter a valid UPI ID (e.g., name@upi)</div>
+      </div>
+
+      <div class="method-box" data-method="netbanking">
+        <div class="method-title">Net Banking</div>
+      </div>
+      <div id="netbanking-details" class="hidden-details">
+        <select name="bank" id="bank">
+          <option value="">Select your bank</option>
+          <option value="sbi">State Bank of India</option>
+          <option value="hdfc">HDFC Bank</option>
+          <option value="icici">ICICI Bank</option>
+        </select>
+        <div class="form-error" id="bank_error">Please select a bank</div>
+      </div>
+
+      <div class="method-box" data-method="card">
+        <div class="method-title">Credit/Debit Card</div>
+      </div>
+      <div id="card-details" class="hidden-details">
+        <input type="text" name="card_number" placeholder="Card Number" maxlength="16" pattern="[0-9]{16}" id="card_number">
+        <div class="form-error" id="card_number_error">Please enter a valid 16-digit card number</div>
+        
+        <input type="text" name="card_name" placeholder="Cardholder Name" id="card_name">
+        <div class="form-error" id="card_name_error">Please enter the cardholder name</div>
+        
+        <div style="display:flex; gap:10px;">
+          <div style="flex:1;">
+            <input type="text" name="expiry" placeholder="MM/YY" maxlength="5" pattern="[0-9]{2}/[0-9]{2}" style="width:100%;" id="expiry">
+            <div class="form-error" id="expiry_error">Please enter a valid expiry date (MM/YY)</div>
+          </div>
+          <div style="flex:1;">
+            <input type="text" name="cvv" placeholder="CVV" maxlength="3" pattern="[0-9]{3}" style="width:100%;" id="cvv">
+            <div class="form-error" id="cvv_error">Please enter a valid 3-digit CVV</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-error" id="payment_method_error">Please select a payment method</div>
+      
+      <button type="submit" class="pay-button" id="pay-button">
+        <i class="fas fa-lock"></i> Pay ₹{{ service.total_fee }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Processing Overlay -->
+<div class="processing-overlay" id="processingOverlay">
+  <div class="processing-content">
+    <div class="spinner" id="spinner"></div>
+    <div class="success-icon" id="successIcon"><i class="fas fa-check"></i></div>
+    <div class="processing-text" id="processingText">Processing Payment...</div>
+    <div class="processing-subtext" id="processingSubtext">Please wait, do not refresh the page</div>
+  </div>
+</div>
+
+<script>
+const boxes = document.querySelectorAll('.method-box');
+const paymentInput = document.getElementById('payment_method_input');
+const payButton = document.getElementById('pay-button');
+const paymentForm = document.getElementById('paymentForm');
+const overlay = document.getElementById('processingOverlay');
+const spinner = document.getElementById('spinner');
+const successIcon = document.getElementById('successIcon');
+const processingText = document.getElementById('processingText');
+const processingSubtext = document.getElementById('processingSubtext');
+
+// Error elements
+const paymentMethodError = document.getElementById('payment_method_error');
+const upiError = document.getElementById('upi_error');
+const bankError = document.getElementById('bank_error');
+const cardNumberError = document.getElementById('card_number_error');
+const cardNameError = document.getElementById('card_name_error');
+const expiryError = document.getElementById('expiry_error');
+const cvvError = document.getElementById('cvv_error');
+
+let isSubmitting = false;
+
+boxes.forEach(box => {
+  box.addEventListener('click', () => {
+    const method = box.dataset.method;
+    boxes.forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('.hidden-details').forEach(d => d.style.display = 'none');
+    box.classList.add('selected');
+    document.getElementById(method + '-details').style.display = 'block';
+    paymentInput.value = method;
+    
+    // Hide payment method error when a method is selected
+    paymentMethodError.style.display = 'none';
+    
+    // Hide all specific field errors when switching methods
+    hideAllFieldErrors();
+  });
+});
+
+function hideAllFieldErrors() {
+  upiError.style.display = 'none';
+  bankError.style.display = 'none';
+  cardNumberError.style.display = 'none';
+  cardNameError.style.display = 'none';
+  expiryError.style.display = 'none';
+  cvvError.style.display = 'none';
+  
+  // Remove error classes
+  document.getElementById('upi_id').classList.remove('error');
+  document.getElementById('bank').classList.remove('error');
+  document.getElementById('card_number').classList.remove('error');
+  document.getElementById('card_name').classList.remove('error');
+  document.getElementById('expiry').classList.remove('error');
+  document.getElementById('cvv').classList.remove('error');
+}
+
+function validateUPIMethod() {
+  const upiId = document.getElementById('upi_id').value.trim();
+  const upiRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/;
+  
+  if (!upiId || !upiRegex.test(upiId)) {
+    upiError.style.display = 'block';
+    document.getElementById('upi_id').classList.add('error');
+    return false;
+  }
+  
+  upiError.style.display = 'none';
+  document.getElementById('upi_id').classList.remove('error');
+  return true;
+}
+
+function validateNetBankingMethod() {
+  const bank = document.getElementById('bank').value;
+  
+  if (!bank) {
+    bankError.style.display = 'block';
+    document.getElementById('bank').classList.add('error');
+    return false;
+  }
+  
+  bankError.style.display = 'none';
+  document.getElementById('bank').classList.remove('error');
+  return true;
+}
+
+function validateCardMethod() {
+  const cardNumber = document.getElementById('card_number').value.trim();
+  const cardName = document.getElementById('card_name').value.trim();
+  const expiry = document.getElementById('expiry').value.trim();
+  const cvv = document.getElementById('cvv').value.trim();
+  
+  let isValid = true;
+  
+  // Validate card number (16 digits)
+  if (!cardNumber || cardNumber.length !== 16 || !/^\d{16}$/.test(cardNumber)) {
+    cardNumberError.style.display = 'block';
+    document.getElementById('card_number').classList.add('error');
+    isValid = false;
+  } else {
+    cardNumberError.style.display = 'none';
+    document.getElementById('card_number').classList.remove('error');
+  }
+  
+  // Validate cardholder name
+  if (!cardName) {
+    cardNameError.style.display = 'block';
+    document.getElementById('card_name').classList.add('error');
+    isValid = false;
+  } else {
+    cardNameError.style.display = 'none';
+    document.getElementById('card_name').classList.remove('error');
+  }
+  
+  // Validate expiry (MM/YY format)
+  if (!expiry || !/^\d{2}\/\d{2}$/.test(expiry)) {
+    expiryError.style.display = 'block';
+    document.getElementById('expiry').classList.add('error');
+    isValid = false;
+  } else {
+    // Additional check for valid month and year
+    const parts = expiry.split('/');
+    const month = parseInt(parts[0], 10);
+    const year = parseInt(parts[1], 10);
+    
+    if (month < 1 || month > 12 || year < 23) { // Assuming minimum year is 2023
+      expiryError.style.display = 'block';
+      document.getElementById('expiry').classList.add('error');
+      isValid = false;
+    } else {
+      expiryError.style.display = 'none';
+      document.getElementById('expiry').classList.remove('error');
+    }
+  }
+  
+  // Validate CVV (3 digits)
+  if (!cvv || cvv.length !== 3 || !/^\d{3}$/.test(cvv)) {
+    cvvError.style.display = 'block';
+    document.getElementById('cvv').classList.add('error');
+    isValid = false;
+  } else {
+    cvvError.style.display = 'none';
+    document.getElementById('cvv').classList.remove('error');
+  }
+  
+  return isValid;
+}
+
+function validateForm() {
+  // Check if payment method is selected
+  if (!paymentInput.value) {
+    paymentMethodError.style.display = 'block';
+    return false;
+  }
+  
+  paymentMethodError.style.display = 'none';
+  
+  // Validate based on selected payment method
+  switch(paymentInput.value) {
+    case 'upi':
+      return validateUPIMethod();
+    case 'netbanking':
+      return validateNetBankingMethod();
+    case 'card':
+      return validateCardMethod();
+    default:
+      return false;
+  }
+}
+
+paymentForm.addEventListener('submit', e => {
+  // If already submitting, allow normal form submission
+  if (isSubmitting) {
+    return true;
+  }
+  
+  // Validate form before submission
+  if (!validateForm()) {
+    e.preventDefault();
+    return;
+  }
+  
+  e.preventDefault();
+  overlay.classList.add('show');
+  spinner.style.display = 'block';
+  successIcon.classList.remove('show');
+  processingText.textContent = "Processing Payment...";
+  processingSubtext.textContent = "Please wait, do not refresh the page";
+
+  setTimeout(() => {
+    spinner.style.display = 'none';
+    successIcon.classList.add('show');
+    processingText.textContent = "Payment Successful!";
+    processingSubtext.textContent = "Redirecting to receipt...";
+
+    // Submit the form after animation
+    setTimeout(() => {
+      isSubmitting = true;
+      paymentForm.submit();
+    }, 1500);
+  }, 2000);
+});
+</script>
+
+</body>
+</html>

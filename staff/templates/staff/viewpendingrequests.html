@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Committed Work</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #003366;
+    --text-color: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f0ff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header, footer {
+    background-color: var(--primary);
+    color: var(--text-color);
+    padding: 15px 20px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+}
+
+header i {
+    cursor: pointer;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+h2.page-heading {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: var(--primary);
+    color: var(--text-color);
+}
+
+/* Action buttons */
+.action-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 3px;
+    cursor: pointer;
+    color: #fff;
+    text-decoration: none;
+}
+.btn-view { background: #007bff; }
+.btn-view:hover { background: #0069d9; }
+
+.btn-reject { background: #dc3545; }
+.btn-reject:hover { background: #b52a37; }
+
+.btn-completed { background: #28a745; }
+.btn-completed:hover { background: #218838; }
+
+/* Modal overlay */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+/* Modal box */
+.modal-content {
+  background: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  width: 320px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+  margin-bottom: 15px;
+}
+
+.btn-confirm {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin-right: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-cancel {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <i href="http://127.0.0.1:8000/temp/staff_home/" class="fas fa-arrow-left" onclick="history.back()"></i>
+  
+    <h1>Committed Works</h1>
+</header>
+
+<main>
+    <h2 class="page-heading">Committed Works</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Application ID</th>
+                <th>Committed Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in Req %}
+                <tr>
+                    <td>{{ i.application_id }}</td>
+                    <td>{{ i.committed_date }}</td>
+                    <td>
+                        <!-- View button -->
+                        <a href="/requested_service/view_request/{{ i.application_id }}/" 
+                           class="action-btn btn-view" title="View">
+                            <i class="fas fa-eye"></i>
+                        </a>
+
+                        <!-- Reject button -->
+                        <a href="/requested_service/reject_request/{{ i.application_id }}/" 
+                           class="action-btn btn-reject" title="Reject">
+                            <i class="fas fa-times"></i>
+                        </a>
+
+                        <!-- Completed button (always shown) -->
+                        <a href="javascript:void(0);" 
+                           class="action-btn btn-completed" 
+                           title="Mark Completed"
+                           onclick="openConfirmModal('{{ i.application_id }}')">
+                            <i class="fas fa-check"></i>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+
+<!-- Confirmation Modal -->
+<div id="confirmModal" class="modal">
+  <div class="modal-content">
+    <h3>Confirm status: Completed?</h3>
+    <div style="margin-top:15px;">
+        <button class="btn-confirm" id="confirmBtn">Confirm</button>
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+    &copy; 2025 Committed Works Portal
+</footer>
+
+<script>
+  let selectedAppId = null;
+
+  function openConfirmModal(appId) {
+    selectedAppId = appId;
+    document.getElementById("confirmModal").style.display = "block";
+  }
+
+  function closeModal() {
+    document.getElementById("confirmModal").style.display = "none";
+    selectedAppId = null;
+  }
+
+  document.getElementById("confirmBtn").onclick = function() {
+    if (selectedAppId) {
+      // Redirect to Django complete_request view
+      window.location.href = "/requested_service/complete_request/" + selectedAppId + "/";
+    }
+  };
+</script>
+
+</body>
+</html>

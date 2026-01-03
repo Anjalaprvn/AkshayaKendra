@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beypore Akshaya Center | Official Portal</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #0d5b92; /* Kerala Govt Blue */
+      --secondary: #f7b731; /* Kerala Govt Gold */
+      --accent: #218c74; /* Kerala Govt Green */
+      --light: #f5f6fa;
+      --dark: #1e272e;
+    }
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif;}
+    body {background-color: var(--light); color: var(--dark); line-height: 1.6;}
+
+    /* Top Info Bar */
+    .top-bar {
+      background-color: var(--dark);
+      color: white;
+      padding: 0.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .language-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .language-toggle select {
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    /* Header with Logo */
+    .center-info {
+      background-color: var(--primary);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .center-info:before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://upload.wikimedia.org/wikipedia/en/a/a4/Kerala_Government_Logo.svg') center/contain no-repeat;
+      opacity: 0.05;
+      z-index: 0;
+    }
+    .center-logo {display: flex; align-items: center; z-index: 1;}
+    .center-logo img {height: 50px; margin-right: 1rem;}
+    .center-logo-text h1 {font-size: 1.5rem; margin-bottom: 0.2rem;}
+    .center-logo-text p {font-size: 0.9rem; opacity: 0.9;}
+    .center-contact {text-align: right; z-index: 1;}
+
+    /* Navigation */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex; justify-content: space-between;
+      padding: 0 2rem;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-links {display: flex; list-style: none; padding: 1rem 0;}
+    .nav-links li {margin: 0 1.5rem;}
+    .nav-links a {
+      color: var(--dark); text-decoration: none; font-weight: 500;
+      display: flex; align-items: center;
+      position: relative; padding: 0.5rem 0;
+    }
+    .nav-links a i {margin-right: 0.5rem;}
+    .nav-links a.active {color: var(--primary);}
+    .auth-buttons {display: flex; align-items: center;}
+    .auth-btn {
+      padding: 0.5rem 1.2rem; border-radius: 4px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 500; margin-left: 1rem;
+    }
+    .login-btn {border: 1px solid var(--primary); color: var(--primary);}
+    .login-btn:hover {background: rgba(13,91,146,0.1);}
+    .register-btn {background: var(--primary); color: white;}
+    .register-btn:hover {background: #0a4a7a;}
+
+    /* Hero / About Section */
+    .about-hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+    }
+    .about-hero .overlay {
+      background: rgba(13,91,146,0.65);
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .about-content {max-width: 900px;}
+    .about-content h1 {font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;}
+    .about-content h2 {font-size: 2rem; margin-bottom: 1.5rem;}
+    .about-content p {font-size: 1.1rem; margin-bottom: 2rem; line-height: 1.8;}
+    .about-btn {
+      background: #f7b731; color: #1e272e;
+      padding: 0.8rem 1.5rem; text-decoration: none;
+      font-weight: 600; border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+    .about-btn:hover {background: #e6a91e;}
+
+    /* Main */
+    .main-content {max-width: 1200px; margin: 3rem auto; padding: 0 2rem;}
+    .announcement {
+      background: #fff8e1; border-left: 4px solid var(--secondary);
+      padding: 1.5rem; margin-bottom: 2rem;
+    }
+    .working-hours {
+      background: white; border-radius: 8px;
+      padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    .hours-table {width: 100%; border-collapse: collapse;}
+    .hours-table th, .hours-table td {padding: 0.8rem; border-bottom: 1px solid #eee;}
+    .section-title {text-align: center; margin-bottom: 2rem;}
+    .section-title h2 {
+      color: var(--primary); font-size: 2rem;
+      display: inline-block; padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--secondary);
+    }
+    .services-grid {
+      display: grid; gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .service-card {
+      background: white; border-radius: 8px;
+      overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+    .service-card:hover {transform: translateY(-10px);}
+    .service-card img {width: 100%; height: 160px; object-fit: cover;}
+    .service-content {padding: 1.5rem;}
+    .service-content h3 {color: var(--primary); margin-bottom: 0.8rem;}
+    .service-btn {color: var(--primary); font-weight: 500;}
+
+    /* Features */
+    .center-features {background: var(--primary); color: white; padding: 3rem 2rem; margin: 3rem 0;}
+    .features-grid {
+      display: grid; gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .feature-card {text-align: center;}
+    .feature-icon {font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;}
+
+    /* Footer */
+    .footer {background: var(--dark); color: white; padding: 3rem 2rem 1.5rem;}
+    .footer-grid {
+      display: grid; gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      max-width: 1200px; margin: 0 auto 2rem;
+    }
+    .footer-column h3 {color: var(--secondary); margin-bottom: 1rem;}
+    .footer-column ul {list-style: none;}
+    .footer-column ul li {margin-bottom: 0.8rem;}
+    .footer-column ul li a {color: #ccc; text-decoration: none;}
+    .footer-column ul li a:hover {color: white;}
+    .copyright {
+      text-align: center; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #aaa; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Info -->
+  <div class="top-bar">
+    <div>Official Portal of Kerala Government</div>
+    <div style="display:flex; align-items:center; gap:1rem;">
+      <div>Helpline: 1800 425 8888</div>
+      <div class="language-toggle">
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="ml">മലയാളം</option>
+        </select>
+        <i class="fas fa-language"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="center-info">
+    <div class="center-logo">
+      <img src="https://content.jdmagicbox.com/v2/comp/thiruvananthapuram/j5/0471px471.x471.171231230801.f8j5/catalogue/akshaya-centre-vettoor-thiruvananthapuram-ngos-erGEHNhDto.jpg" alt="Akshaya Logo">
+      <div class="center-logo-text">
+        <h1>Beypore Akshaya Center</h1>
+        <p>Center Code: BPR-042 | Accredited by Kerala State IT Mission</p>
+      </div>
+    </div>
+    <div class="center-contact">
+      <p><i class="fas fa-phone"></i> +91 471 2525252</p>
+      <p><i class="fas fa-map-marker-alt"></i> Near Govt. Secretariat, Beypore.</p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="/" class="active"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="/service/userservice_view/"><i class="fas fa-list-alt"></i> Services</a></li>
+      <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+    </ul>
+    <div class="auth-buttons">
+      <a href="/login/login/" class="auth-btn login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+      <!-- Fixed the URL to remove the space -->
+      <a href="/user/register_user/" class="auth-btn register-btn"><i class="fas fa-user-plus"></i> Register</a>
+    </div>
+  </nav>
+
+  <!-- Hero / About Section -->
+  <section class="about-hero">
+    <div class="overlay">
+      <div class="about-content">
+        <h1 id="hero-title">Akshaya</h1>
+        <h2 id="hero-subtitle">Common Service Centre</h2>
+        <p id="hero-desc">
+          The Akshaya Project is a transformative initiative of the Government of Kerala through Common Service Centres. Its aim is to popularize information technology and make government services available to the public online. Malabar district was the first in India to establish such a Common Service Centre, and today the project is active across all 14 districts of Kerala.
+        </p>
+        <a href="about.html" class="about-btn">About Us »</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="working-hours">
+      <h3><i class="fas fa-clock"></i> Working Hours</h3>
+      <table class="hours-table">
+        <tr><th>Day</th><th>Morning</th><th>Evening</th></tr>
+        <tr><td>Mon - Fri</td><td>9:00 AM - 1:00 PM</td><td>2:00 PM - 5:00 PM</td></tr>
+        <tr><td>Saturday</td><td>9:00 AM - 1:00 PM</td><td>Closed</td></tr>
+        <tr><td>Sunday</td><td colspan="2">Closed</td></tr>
+      </table>
+    </div>
+
+   <div class="section-title"><h2 id="services-title">Our Services</h2></div>
+
+<div class="services-grid">
+  {% for i in se|slice:":20" %}
+    <div class="service-card">
+      {% if i.image %}
+        <img src="{{ i.image.url }}" alt="{{ i.service_name }}">
+      {% else %}
+        <img src="/static/images/default.jpg" alt="Default Service">
+      {% endif %}
+      <div class="service-content">
+        <h3>{{ i.service_name }}</h3>
+        <p>{{ i.description|truncatewords:20 }}</p>
+        <a href="/service/{{ i.id }}/" class="service-btn">View Details →</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+  </main>
+
+  <!-- Features -->
+  <section class="center-features">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-users"></i></div>
+        <h3>Experienced Staff</h3>
+        <p>Our trained executives provide personalized assistance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Secure Services</h3>
+        <p>All transactions are officially recognized and secure.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+        <h3>Fast Processing</h3>
+        <p>Most services are completed within the same day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#">Pancard Services</a></li>
+          <li><a href="#">Ration Card Services</a></li>
+          <li><a href="#">Passport Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> Beypore, Calicut</li>
+          <li><i class="fas fa-phone"></i> +91 412435436</li>
+          <li><i class="fas fa-envelope"></i> akshaya.bpr042@kerala.gov.in</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Account</h3>
+        <ul>
+          <li><a href="/login/login/"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+          <li><a href="/user/register_user/"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 Beypore Akshaya Center. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Background image rotation
+    const heroSection = document.querySelector('.about-hero');
+    const images = [
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+      "https://images.unsplash.com/photo-1521791136064-7986c2920216"
+    ];
+    let currentImage = 0;
+
+    function changeBackground() {
+      heroSection.style.backgroundImage = `url(${images[currentImage]})`;
+      currentImage = (currentImage + 1) % images.length;
+    }
+    setInterval(changeBackground, 5000);
+    changeBackground();
+
+    // Language switcher
+    document.getElementById('languageSelect').addEventListener('change', function() {
+      const lang = this.value;
+      if(lang === 'ml') {
+        document.getElementById('hero-title').innerText = 'അക്ഷയ';
+        document.getElementById('hero-subtitle').innerText = 'കമൺ സർവീസ് സെന്റർ';
+        document.getElementById('services-title').innerText = 'ഞങ്ങളുടെ സേവനങ്ങൾ';
+      } else {
+        document.getElementById('hero-title').innerText = 'Akshaya';
+        document.getElementById('hero-subtitle').innerText = 'Common Service Centre';
+        document.getElementById('services-title').innerText = 'Our Services';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard - Akshaya Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-lighter: #3b82f6;
+      --accent: #f59e0b;
+      --light-bg: #f8fafc;
+      --white: #ffffff;
+      --text: #334155;
+      --text-light: #64748b;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+      --radius: 16px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-links a:hover::after {
+      width: 70%;
+    }
+
+    /* Right side of navbar */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .chat-icon {
+      position: relative;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--white);
+      transition: var(--transition);
+    }
+
+    .chat-icon:hover {
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .chat-icon .badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #ef4444;
+      color: white;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 3px 7px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Logout Button */
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: var(--transition);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 71, 71, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-bottom: 24px;
+      font-size: 28px;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 2px;
+    }
+
+    /* Banner */
+    .banner {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.85) 0%, rgba(37, 99, 235, 0.85) 100%), url('https://akshaya.kerala.gov.in/images/banner.jpg') center/cover no-repeat;
+      color: white;
+      border-radius: var(--radius);
+      padding: 60px 50px;
+      text-align: center;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      transform: rotate(30deg);
+    }
+
+    .banner h1 {
+      margin: 0;
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .banner p {
+      margin-top: 10px;
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    /* Services gallery */
+    .services-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      border: 1px solid #f1f5f9;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .service-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .service-card-content {
+      padding: 24px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .service-card .fee {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 16px;
+      background: #f0f4ff;
+      color: var(--primary);
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Quick access */
+    .quick-access {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .quick-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      transform: rotate(30deg);
+      transition: var(--transition);
+    }
+
+    .quick-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .quick-card:hover::before {
+      transform: rotate(60deg);
+    }
+
+    .quick-card i {
+      font-size: 42px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quick-card h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quick-card .count-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      z-index: 2;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    /* Applications */
+    .search-bar {
+      display: flex;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 16px 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px 0 0 12px;
+      outline: none;
+      font-size: 16px;
+      transition: var(--transition);
+    }
+
+    .search-bar input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .search-bar button {
+      padding: 16px 28px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      border-radius: 0 12px 12px 0;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .search-bar button:hover {
+      background: var(--primary-light);
+    }
+
+    .application-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      transition: var(--transition);
+      border-left: 5px solid var(--primary);
+    }
+
+    .application-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .application-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .application-header h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .status-approved {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .action-box {
+      margin-top: 20px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 14px;
+      text-align: center;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: 15px;
+    }
+
+    .view-btn {
+      background: var(--primary);
+      color: white;
+    }
+
+    .view-btn:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .review-btn {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid #e2e8f0;
+    }
+
+    .review-btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 24px;
+      margin-top: 60px;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .navbar {
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .section {
+        padding: 30px 24px;
+      }
+
+      .banner {
+        padding: 40px 30px;
+      }
+
+      .banner h1 {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-right {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .quick-access {
+        grid-template-columns: 1fr;
+      }
+
+      .action-box {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-links">
+      <a href="/temp/user_home/">Home</a>
+      <a href="/service/userservice_view/">Services</a>
+      <a href="{% url 'appled_requests' %}">My Applications</a>
+      <a href="{% url 'viewAllPaymentByUser' %}">My Payments</a>
+      <a href="{% url 'track_status' %}">Track Applications</a>
+    </div>
+   
+   
+
+      <!-- Logout Button -->
+      <a href="http://127.0.0.1:8000" class="logout-btn" onclick="return confirm('Are you sure you want to logout?');">
+        <i class="fa fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Home Section -->
+  <div id="home" class="section active">
+    {% block content %}
+
+    <!-- Banner -->
+    <div class="banner">
+      <h1>Welcome to Akshaya Services</h1>
+      <p>Your one-stop solution for certificates, ID cards, payments, and more government services.</p>
+    </div>
+
+    <!-- Quick Access -->
+    <h2>Quick Access</h2>
+    <div class="quick-access">
+      <div class="quick-card" onclick="window.location.href='{% url 'appled_requests' %}'">
+        <i class="fa fa-list-check"></i>
+        <h3>My Applications</h3>
+      </div>
+      <div class="quick-card" onclick="window.location.href='{% url 'viewAllPaymentByUser' %}'">
+        <i class="fa fa-credit-card"></i>
+        <h3>My Payments</h3>
+      </div>
+      <div class="quick-card" onclick="window.location.href='{% url 'user_profile' %}'">
+        <i class="fa fa-user"></i>
+        <h3>Profile</h3>
+      </div>
+      <div class="quick-card" onclick="window.location.href='/feedback/view_userfeedback/'">
+        {% if feedback_count > 0 %}
+        <span class="count-badge">{{ feedback_count }}</span>
+        {% endif %}
+        <i class="fa fa-comment-dots"></i>
+        <h3>My Feedbacks</h3>
+      </div>
+    </div>
+    {% endblock %}
+
+    <!-- Popular Services -->
+    <h2>Available Services</h2>
+    <div class="services-gallery">
+      {% for i in se %}
+      <div class="service-card" onclick="window.location.href='services.html'">
+        <img src="{% static 'image.png' %}" alt="{{ i.title }}">
+        <div class="service-card-content">
+          <h3>{{ i.service_type }}</h3>
+          <p>Apply for {{ i.service_type }} with our streamlined process and quick approval.</p>
+          <span class="fee">Fee: ₹{{ i.total_fee }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>© 2023 Akshaya Services. All rights reserved.</p>
+  </div>
+
+  <script>
+    // Add subtle animation to cards on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.service-card, .quick-card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, index * 100);
+      });
+    });
+  </script>
+
+</body>
+</html>

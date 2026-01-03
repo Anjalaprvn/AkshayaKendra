@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit & Reapply Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #0d4a87;
+        --secondary: #f59e0b;
+        --success: #16a34a;
+        --danger: #dc2626;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding-bottom: 60px;
+    }
+
+    .header {
+        background: var(--primary);
+        color: white;
+        padding: 20px 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .back-btn {
+        color: white;
+        text-decoration: none;
+        font-size: 24px;
+        transition: transform 0.2s;
+    }
+
+    .back-btn:hover {
+        transform: translateX(-5px);
+    }
+
+    .header h1 {
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .info-banner {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .info-banner i {
+        font-size: 32px;
+    }
+
+    .info-content h3 {
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
+
+    .info-content p {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .application-info {
+        background: #fff;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    .info-item {
+        margin-bottom: 20px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    .info-value {
+        font-size: 15px;
+        color: #374151;
+        padding: 12px 15px;
+        background: #f9fafb;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary);
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f3f4f6;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title i {
+        font-size: 24px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+
+    .form-label.required::after {
+        content: " *";
+        color: var(--danger);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(13, 74, 135, 0.1);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .file-input-wrapper {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .file-input-wrapper input[type=file] {
+        position: absolute;
+        left: -9999px;
+    }
+
+    .file-input-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+        background: #f3f4f6;
+        border: 2px dashed #d1d5db;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .file-input-label:hover {
+        background: #e5e7eb;
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+
+    .file-name {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #16a34a;
+        font-weight: 500;
+    }
+
+    .document-section {
+        background: #f9fafb;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .document-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 15px 30px;
+        background: linear-gradient(135deg, var(--success) 0%, #15803d 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-submit i {
+        font-size: 18px;
+    }
+
+    .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .alert-info {
+        background: #dbeafe;
+        border-left: 4px solid #2563eb;
+        color: #1e40af;
+    }
+
+    .alert i {
+        font-size: 20px;
+    }
+
+    footer {
+        background: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 50px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+        .header h1 {
+            font-size: 20px;
+        }
+
+        .form-card {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/requested_service/appled_requests/" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+    <h1><i class="fas fa-edit"></i> Edit & Reapply Application</h1>
+</div>
+
+<div class="container">
+    <div class="info-banner">
+        <i class="fas fa-info-circle"></i>
+        <div class="info-content">
+            <h3>No Payment Required!</h3>
+            <p>Since you've already paid for this application, you can edit and reapply without making another payment.</p>
+        </div>
+    </div>
+
+    <div class="alert alert-info">
+        <i class="fas fa-exclamation-circle"></i>
+        <div>
+            <strong>Application #{{ application.application_id }}</strong> was rejected. 
+            Please review the rejection reason and update your application accordingly.
+        </div>
+    </div>
+
+    <!-- Application Info as Text -->
+    <div class="application-info">
+        <div class="info-item">
+            <div class="info-label">Service Type</div>
+            <div class="info-value">{{ service.service_type }}</div>
+        </div>
+        
+        <div class="info-item">
+            <div class="info-label">Previous Rejection Reason</div>
+            <div class="info-value">{{ application.rejection_reason }}</div>
+        </div>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% if required_docs %}
+        <div class="form-card">
+            <div class="section-title">
+                <i class="fas fa-paperclip"></i>
+                Required Documents
+            </div>
+
+            <div class="form-group">
+                <label class="form-label required">Description</label>
+                <textarea name="description" class="form-control" placeholder="Update your application description..." required>{{ application.description }}</textarea>
+            </div>
+
+            {% for doc in required_docs %}
+            <div class="document-section">
+                <div class="document-header">
+                    <i class="fas fa-file"></i>
+                    {{ doc.document_name }}
+                    {% if doc.is_required %}
+                    <span style="color: #dc2626; font-size: 12px;">(Required)</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <input type="hidden" name="doc_type[]" value="{{ doc.document_name }}">
+                    <input type="hidden" name="doc_field_type[]" value="{{ doc.field_type }}">
+                    
+                    {% if doc.field_type == 'file' %}
+                        <label class="form-label {% if doc.is_required %}required{% endif %}">Upload Document</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" name="documents[]" id="file_{{ forloop.counter }}" {% if doc.is_required %}required{% endif %}>
+                            <label for="file_{{ forloop.counter }}" class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Click to upload {{ doc.document_name }}
+                            </label>
+                        </div>
+                    {% elif doc.field_type == 'text' %}
+                        <label class="form-label {% if doc.is_required %}required{% endif %}">{{ doc.document_name }}</label>
+                        <input type="text" name="doc_text[]" class="form-control" placeholder="Enter {{ doc.document_name }}" {% if doc.is_required %}required{% endif %}>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn-submit">
+            <i class="fas fa-paper-plane"></i>
+            Resubmit Application
+        </button>
+    </form>
+</div>
+
+<footer>
+    <i class="fas fa-building"></i> © 2025 Akshaya Government Services. All Rights Reserved.
+</footer>
+
+<script>
+document.querySelectorAll('input[type="file"]').forEach(input => {
+    input.addEventListener('change', function() {
+        const label = this.nextElementSibling;
+        if (this.files.length > 0) {
+            const fileName = this.files[0].name;
+            
+            const existingFileName = label.parentElement.querySelector('.file-name');
+            if (existingFileName) {
+                existingFileName.remove();
+            }
+            
+            const fileNameDiv = document.createElement('div');
+            fileNameDiv.className = 'file-name';
+            fileNameDiv.innerHTML = '<i class="fas fa-check-circle"></i> ' + fileName;
+            label.parentElement.appendChild(fileNameDiv);
+            
+            label.innerHTML = '<i class="fas fa-check-circle"></i> File selected: ' + fileName;
+            label.style.borderColor = '#16a34a';
+            label.style.color = '#16a34a';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Application - Akshaya Services</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: url('https://tse2.mm.bing.net/th/id/OIP.lz-Dl7a3Xh2TEcxOaBHEjQHaFj?pid=Api&P=0&w=300&h=300') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(13, 74, 135, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: -1;
+  }
+
+  .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #0d4a87;
+    z-index: 1;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: #0d4a87;
+    z-index: 1;
+  }
+
+  .back-arrow {
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    font-size: 28px;
+    color: #fff;
+    z-index: 3;
+    text-decoration: none;
+  }
+
+  .tracker-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+    max-width: 700px;
+    width: 90%;
+    z-index: 2;
+    position: relative;
+    margin: 100px 0;
+  }
+
+  h2 {
+    text-align: center;
+    margin: 0 0 25px;
+    color: #1e3a8a;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  button {
+    padding: 14px 28px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  button:hover {
+    background: #1e3a8a;
+    transform: translateY(-2px);
+  }
+
+  .status-box {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .status-box h3 {
+    margin: 0 0 18px;
+    color: #1e3a8a;
+    font-size: 20px;
+    border-bottom: 2px solid #bfdbfe;
+    padding-bottom: 10px;
+  }
+
+  .status-box p {
+    margin: 12px 0;
+    font-size: 15px;
+    color: #334155;
+  }
+
+  .status-box p strong {
+    color: #1e40af;
+    display: inline-block;
+    min-width: 140px;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-left: 8px;
+  }
+
+  .status-pending {
+    background: #fef3c7;
+    color: #d97706;
+  }
+
+  .status-processing {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  .status-completed {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  .status-rejected {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  .error-message {
+    margin-top: 20px;
+    padding: 16px;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 8px;
+    border-left: 4px solid #dc2626;
+    font-weight: 500;
+  }
+
+  .action-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .action-btn {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background: #2563eb;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #1e3a8a;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
+  .btn-secondary:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .tracker-container {
+      padding: 30px 20px;
+      width: 95%;
+    }
+
+    .form-row {
+      flex-direction: column;
+    }
+
+    .action-buttons {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+<div class="bottom-bar"></div>
+<a href="/temp/user_home/" class="back-arrow"><i class="fa fa-arrow-left"></i></a>
+
+<div class="tracker-container">
+  <h2><i class="fas fa-search"></i> Track Application Status</h2>
+
+  <form method="get" action="{% url 'track_status' %}">
+    <div class="form-row">
+      <input type="number" name="application_id" placeholder="Enter Application ID (e.g., 123)" value="{{ search_id }}" required>
+      <button type="submit"><i class="fas fa-search"></i> Search</button>
+    </div>
+  </form>
+
+  {% if error_message %}
+  <div class="error-message">
+    <i class="fas fa-exclamation-circle"></i> {{ error_message }}
+  </div>
+  {% endif %}
+
+  {% if application %}
+  <div class="status-box">
+    <h3><i class="fas fa-file-alt"></i> Application Details</h3>
+    <p><strong>Application ID:</strong> {{ application.application_id }}</p>
+    <p><strong>Service Type:</strong> {{ application.service.service_type }}</p>
+    <p><strong>Applied Date:</strong> {{ application.date|date:"d M Y, h:i A" }}</p>
+    <p>
+      <strong>Status:</strong>
+      {% if application.status == 'pending' %}
+        <span class="status-badge status-pending">Pending</span>
+      {% elif application.status == 'processing' %}
+        <span class="status-badge status-processing">Processing</span>
+      {% elif application.status == 'completed' %}
+        <span class="status-badge status-completed">Completed</span>
+      {% elif application.status == 'rejected' %}
+        <span class="status-badge status-rejected">Rejected</span>
+      {% else %}
+        <span class="status-badge">{{ application.status|title }}</span>
+      {% endif %}
+    </p>
+    <p><strong>Payment Status:</strong> 
+      {% if application.payment_status == 'paid' %}
+        <span style="color: #065f46; font-weight: 600;">✓ Paid</span>
+      {% else %}
+        <span style="color: #d97706; font-weight: 600;">⏳ Pending</span>
+      {% endif %}
+    </p>
+    {% if application.completed_date %}
+    <p><strong>Completed Date:</strong> {{ application.completed_date }}</p>
+    {% endif %}
+    {% if application.description %}
+    <p><strong>Description:</strong> {{ application.description }}</p>
+    {% endif %}
+
+    <div class="action-buttons">
+      
+      {% if application.status == 'rejected' and application.rejection_reason %}
+      <a href="{% url 'view_reason' application.application_id %}" class="action-btn btn-secondary">
+        <i class="fas fa-info-circle"></i> View Reason
+      </a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+</body>
+</html>

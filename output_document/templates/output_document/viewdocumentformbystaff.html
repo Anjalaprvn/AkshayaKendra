@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Documents - Akshaya Services</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f2f5; /* light grey for page background */
+    background: url('https://cdn.wallpapersafari.com/15/54/xari2t.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.top-bar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 70px;
+    background: #0d4a87;
+    z-index: 2;
+}
+
+.back-arrow {
+    position: fixed;
+    top: 15px; left: 20px;
+    font-size: 28px;
+    color: #fff;
+    z-index: 3;
+    text-decoration: none;
+}
+
+.content {
+    width: 100%;
+    padding: 100px 20px 70px 20px; /* top & bottom space for bars */
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    background: #fff; /* white container */
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 900px;
+}
+
+h2 {
+    text-align: center;
+    color: #0d4a87;
+    margin-bottom: 30px;
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.details .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.documents-section h3 {
+    color: #0d4a87;
+    margin-bottom: 15px;
+}
+
+.documents-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.documents-list li {
+    margin-bottom: 10px;
+}
+
+.documents-list li a {
+    text-decoration: none;
+    color: #1e40af;
+}
+
+.documents-list li i {
+    margin-right: 8px;
+    color: #0d4a87;
+}
+
+.bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: #0d4a87;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    z-index: 3;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+}
+
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+<a href="{% url 'service_list' %}" class="back-arrow"><i class="fa fa-arrow-left"></i></a>
+
+<div class="content">
+    <div class="container">
+        <h2>View Uploaded Documents</h2>
+
+        <div class="details">
+            <div class="top-row">
+                <div><strong>Application ID:</strong> {{ service.application_id }}</div>
+                <div><strong>Date of Upload:</strong> {{ service.upload_date }}</div>
+            </div>
+            <div><strong>Service Type:</strong> {{ service.service_type }}</div>
+        </div>
+
+        <div class="documents-section">
+            <h3>Uploaded Documents</h3>
+            <ul class="documents-list">
+                {% for i in out %}
+                <li>
+                    <i class="fa {% if i.file.url|endswith:'.pdf' %}fa-file-pdf{% elif i.file.url|endswith:'.jpg' or i.file.url|endswith:'.png' %}fa-file-image{% else %}fa-file-alt{% endif %}"></i>
+                    <a href="{{ i.file.url }}" target="_blank">{{ i.filename }}</a>
+                </li>
+                {% empty %}
+                <li>No documents uploaded yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-bar">
+    &copy; 2025 Akshaya Services. All rights reserved.
+</div>
+
+</body>
+</html>

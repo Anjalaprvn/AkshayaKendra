@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Feedbacks - Akshaya Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #0d4a87;
+        --secondary: #2563eb;
+        --success: #16a34a;
+        --warning: #f59e0b;
+        --danger: #dc2626;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding-bottom: 60px;
+    }
+
+    .header {
+        background: var(--primary);
+        color: white;
+        padding: 20px 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .back-btn {
+        color: white;
+        text-decoration: none;
+        font-size: 24px;
+        transition: transform 0.2s;
+    }
+
+    .back-btn:hover {
+        transform: translateX(-5px);
+    }
+
+    .header h1 {
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .page-title {
+        text-align: center;
+        color: white;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .feedback-grid {
+        display: grid;
+        gap: 20px;
+    }
+
+    .feedback-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .feedback-header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        padding: 20px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .app-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .app-info i {
+        font-size: 24px;
+    }
+
+    .app-details h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .app-details p {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .feedback-date {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .feedback-body {
+        padding: 25px;
+    }
+
+    .rating-section {
+        margin-bottom: 20px;
+    }
+
+    .rating-label {
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .stars {
+        display: flex;
+        gap: 5px;
+        font-size: 24px;
+    }
+
+    .stars i {
+        color: #d1d5db;
+        transition: all 0.2s;
+    }
+
+    .stars i.active {
+        color: #fbbf24;
+        text-shadow: 0 2px 4px rgba(251, 191, 36, 0.3);
+    }
+
+    .feedback-text-section {
+        margin-top: 20px;
+    }
+
+    .feedback-label {
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .feedback-text {
+        background: #f9fafb;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary);
+        font-size: 15px;
+        color: #1f2937;
+        line-height: 1.6;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .empty-state i {
+        font-size: 80px;
+        color: #d1d5db;
+        margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+        font-size: 24px;
+        color: #6b7280;
+        margin-bottom: 10px;
+    }
+
+    .empty-state p {
+        font-size: 16px;
+        color: #9ca3af;
+        margin-bottom: 20px;
+    }
+
+    .empty-state a {
+        display: inline-block;
+        padding: 12px 24px;
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .empty-state a:hover {
+        background: var(--secondary);
+        transform: scale(1.05);
+    }
+
+    footer {
+        background: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 50px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+        .header h1 {
+            font-size: 20px;
+        }
+
+        .feedback-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 24px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/temp/user_home/" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+    <h1><i class="fas fa-star"></i> My Feedbacks</h1>
+</div>
+
+<div class="container">
+    <div class="feedback-grid">
+        {% for i in fe %}
+        <div class="feedback-card">
+            <div class="feedback-header">
+                <div class="app-info">
+                    <i class="fas fa-file-alt"></i>
+                    <div class="app-details">
+                        <h3>Application #{{ i.application.application_id }}</h3>
+                        <p>{{ i.application.service.service_type }}</p>
+                    </div>
+                </div>
+                <div class="feedback-date">
+                    <i class="fas fa-calendar"></i>
+                    {{ i.date|date:"M d, Y" }}
+                </div>
+            </div>
+
+            <div class="feedback-body">
+                <div class="rating-section">
+                    <div class="rating-label">Your Rating</div>
+                    <div class="stars">
+                        {% for j in "12345" %}
+                            <!-- Fixed: Using 'raing' instead of 'rating' to match database field -->
+                            <i class="fa fa-star {% if i.raing|add:'0' >= j|add:'0' %}active{% endif %}"></i>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="feedback-text-section">
+                    <div class="feedback-label">Your Feedback</div>
+                    <div class="feedback-text">{{ i.feedback }}</div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-comment-slash"></i>
+            <h3>No Feedback Yet</h3>
+            <p>You haven't submitted any feedback for your applications.</p>
+            <a href="{% url 'appled_requests' %}">
+                <i class="fas fa-list"></i> View My Applications
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>
+    <i class="fas fa-building"></i> © 2025 Akshaya Government Services. All Rights Reserved.
+</footer>
+
+</body>
+</html>

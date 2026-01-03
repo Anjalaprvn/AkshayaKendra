@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background: linear-gradient(to right, #0d5b92, #ffffff);
+      padding: 15px;
+      text-align: center;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0d5b92;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      background: #f0f8ff;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 100px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      color: white;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-save {
+      background: #0d5b92;
+    }
+
+    .btn-cancel {
+      background: #888;
+      text-decoration: none;
+      display: inline-flex;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Edit Service</div>
+
+  <div class="container">
+    <h2>Update Service Details</h2>
+
+    {% if error_message %}
+    <div style="padding: 15px; border-radius: 8px; margin-bottom: 20px; 
+        background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;
+        font-weight: 600; animation: fadeIn 0.5s;">
+        {{ error_message }}
+    </div>
+    {% endif %}
+
+    {% if messages %}
+      {% for message in messages %}
+        <p style="
+          padding:10px;
+          border-radius:5px;
+          {% if message.tags == 'success' %}
+            background:#d4edda; color:#155724; border:1px solid #c3e6cb;
+          {% elif message.tags == 'error' %}
+            background:#f8d7da; color:#721c24; border:1px solid #f5c6cb;
+          {% endif %}
+        ">
+          {{ message }}
+        </p>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'edit_service' id=se.service_id %}" onsubmit="return validateForm()">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="service_type">Service Type</label>
+        <input type="text" id="service_type" name="service_type" value="{{ se.service_type }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required>{{ se.description }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="service_fee">Service Fee</label>
+        <input type="number" id="service_fee" name="service_fee" value="{{ se.service_fee }}" min="0" required>
+      </div>
+
+      <div class="form-group">
+        <label for="application_fee">Application Fee</label>
+        <input type="number" id="application_fee" name="application_fee" value="{{ se.application_fee }}" min="0" required>
+      </div>
+
+      <div class="form-group">
+        <label for="total_fee">Total Fee</label>
+        <input type="number" id="total_fee" name="total_fee" value="{{ se.total_fee }}" min="0" readonly>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-save">
+          <i class="fas fa-save"></i> Save
+        </button>
+        <a href="service/service_adminview" class="btn btn-cancel">
+          <i class="fas fa-times"></i> Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function calculateTotal() {
+      let serviceFee = parseFloat(document.getElementById("service_fee").value) || 0;
+      let applicationFee = parseFloat(document.getElementById("application_fee").value) || 0;
+      document.getElementById("total_fee").value = serviceFee + applicationFee;
+    }
+
+    document.getElementById("service_fee").addEventListener("input", calculateTotal);
+    document.getElementById("application_fee").addEventListener("input", calculateTotal);
+    window.onload = calculateTotal;
+    
+    // Client-side validation
+    function validateForm() {
+        const serviceType = document.getElementById("service_type").value.trim();
+        
+        if (!serviceType) {
+            alert('Service type cannot be empty!');
+            return false;
+        }
+        
+        return true;
+    }
+  </script>
+
+</body>
+</html>

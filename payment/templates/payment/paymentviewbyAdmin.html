@@ -1,0 +1,109 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Payment Details</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f6ff;
+    margin: 0;
+    padding: 20px;
+  }
+  .back-arrow {
+    display: inline-block;
+    font-size: 28px;
+    text-decoration: none;
+    color: #004aad;
+    margin-bottom: 20px;
+  }
+  .container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  h2 {
+    color: #004aad;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    font-size: 20px;
+  }
+  .label {
+    color: #004aad;
+    font-weight: bold;
+  }
+  .total-row {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Back arrow -->
+<a href="admin_payments_list.html" class="back-arrow">← Back</a>
+
+<div class="container">
+  <h2>Payment Details</h2>
+
+  <div class="detail-row">
+    <span class="label">Application ID</span>
+    <span>%application_id%</span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Transaction ID</span>
+    <span>%transaction_id%</span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Payment Method</span>
+    <span>%payment_method%</span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Application Fee</span>
+    <span>%application_fee%</span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Service Fee</span>
+    <span>%service_fee%</span>
+  </div>
+
+  <!-- Payment percentages -->
+  %for i in pay%
+  <div class="detail-row">
+    <span class="label">Payment %</span>
+    <span>%payment_percent%</span>
+  </div>
+  %end for%
+
+  <div class="detail-row total-row">
+    <span class="label">Total Paid</span>
+    <span>%total_amount%</span>
+  </div>
+
+  <!-- Date and Time -->
+  <div class="detail-row">
+    <span class="label">Payment Date</span>
+    <span>%payment_date%</span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Payment Time</span>
+    <span>%payment_time%</span>
+  </div>
+</div>
+
+</body>
+</html>

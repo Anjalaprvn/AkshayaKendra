@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Feedback</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #e6f0ff;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    header {
+        background: #0d4a87;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    header a {
+        color: white;
+        font-size: 22px;
+        text-decoration: none;
+    }
+
+    header a:hover { color: #ffcc00; }
+
+    .form-container {
+        flex: 1;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d4a87;
+        margin-bottom: 30px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        font-size: 18px;
+        color: #0f3460;
+        padding: 0 10px;
+    }
+
+    .info-row span {
+        font-weight: bold;
+    }
+
+    form {
+        width: 100%;  /* full width */
+    }
+
+    label {
+        display: block;
+        margin: 10px 0;
+        font-weight: bold;
+        color: #0f3460;
+        font-size: 16px;
+        padding-left: 10px;
+    }
+
+    textarea {
+        width: 95%;
+        height: 200px;
+        padding: 15px;
+        border: 1px solid #0d4a87;
+        font-size: 16px;
+        resize: none;
+        margin-bottom: 20px;
+        border-radius: 0; /* edge-to-edge look */
+    }
+
+    .stars {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        font-size: 36px;
+        cursor: pointer;
+        margin-bottom: 30px;
+    }
+
+    .stars i { color: #ccc; transition: color 0.3s, transform 0.2s; }
+    .stars i:hover { transform: scale(1.2); color: gold; }
+    .stars i.selected { color: gold; }
+
+    .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: #0d4a87;
+        border: none;
+        border-radius: 0;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover { background: #09355f; }
+
+    .guidelines, .disclaimer {
+        text-align: left;
+        margin: 20px;
+        font-size: 15px;
+        color: #0f3460;
+    }
+
+    .guidelines h3, .disclaimer h3 {
+        margin-bottom: 8px;
+        color: #0d4a87;
+    }
+
+    footer {
+        background: #0d4a87;
+        color: white;
+        text-align: center;
+        padding: 12px;
+        font-size: 14px;
+        margin-top: auto;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="{% url 'appled_requests' %}"><i class="fa fa-arrow-left"></i></a>
+    <h3>Submit Feedback</h3>
+</header>
+
+
+<div class="form-container">
+    <h2>Feedback Form</h2>
+
+    <!-- Application ID & Service Type in single row -->
+   <!-- Application ID & Service Type in single row -->
+<div class="info-row">
+    <div>Application ID: <span id="applicationId">{{ req.application_id }}</span></div>
+    <div>Service Type: <span id="serviceType">{{ req.service.service_type }}</span></div>
+</div>
+
+<form id="feedbackForm" method="post">
+    {% csrf_token %}
+
+    <!-- Hidden field for Application ID -->
+    <input type="hidden" name="application_id" id="applicationIdInput">
+
+    <label>Feedback</label>
+    <textarea name="feedback" placeholder="Enter your feedback..." required></textarea>
+
+    <label>Rating</label>
+    <div class="stars" id="starRating">
+        <i class="fa fa-star" data-value="1" title="Poor"></i>
+        <i class="fa fa-star" data-value="2" title="Fair"></i>
+        <i class="fa fa-star" data-value="3" title="Good"></i>
+        <i class="fa fa-star" data-value="4" title="Very Good"></i>
+        <i class="fa fa-star" data-value="5" title="Excellent"></i>
+    </div>
+    <!-- Fixed: Using 'raing' to match the database column name -->
+    <input type="hidden" name="raing" id="ratingValue" required>
+
+    <button type="submit" class="submit-btn">Submit Feedback</button>
+</form>
+
+</div>
+
+<!-- Review Guidelines -->
+<div class="guidelines">
+    <h3>Review Guidelines</h3>
+    <p>Please provide clear, honest, and constructive feedback about the service you received. Avoid using offensive language or sharing personal/sensitive information.</p>
+</div>
+
+<!-- Disclaimer -->
+<div class="disclaimer">
+    <h3>Disclaimer</h3>
+    <p>Your feedback will be used only to improve government services. Submitted reviews will be stored securely and may be used for service quality monitoring.</p>
+</div>
+
+<footer>
+    © 2025 Government Services. All Rights Reserved.
+</footer>
+
+<script>
+    // Star rating system
+    const stars = document.querySelectorAll("#starRating i");
+    const ratingValue = document.getElementById("ratingValue");
+    
+    stars.forEach(star => {
+        star.addEventListener("click", () => {
+            stars.forEach(s => s.classList.remove("selected"));
+            let value = star.getAttribute("data-value");
+            ratingValue.value = value;
+            for (let i = 0; i < value; i++) {
+                stars[i].classList.add("selected");
+            }
+        });
+        
+        // Hover effect
+        star.addEventListener("mouseenter", () => {
+            let value = star.getAttribute("data-value");
+            for (let i = 0; i < value; i++) {
+                stars[i].style.color = "gold";
+            }
+        });
+        
+        star.addEventListener("mouseleave", () => {
+            stars.forEach(s => {
+                if (!s.classList.contains("selected")) {
+                    s.style.color = "#ccc";
+                }
+            });
+        });
+    });
+    
+    // Form validation
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+        if (!ratingValue.value) {
+            e.preventDefault();
+            alert("Please select a rating before submitting!");
+        }
+    });
+</script>
+
+</body>
+</html>

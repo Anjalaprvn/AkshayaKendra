@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Completed Works</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #003366;
+    --text-color: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f0ff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header, footer {
+    background-color: var(--primary);
+    color: var(--text-color);
+    padding: 15px 20px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+}
+
+header i {
+    cursor: pointer;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+h2.page-heading {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Search & Filter */
+.search-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-filter input, .search-filter button {
+    padding: 7px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.search-filter button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+.search-filter button:hover { background: #002244; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: var(--primary);
+    color: var(--text-color);
+}
+
+/* Buttons */
+.btn-view {
+    background: #007bff;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 2px;
+}
+.btn-view:hover { background: #0069d9; }
+
+.btn-adddoc {
+    background: #28a745;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    margin: 2px;
+}
+.btn-adddoc:hover { background: #218838; }
+
+footer {
+    text-align: center;
+    font-size: 14px;
+    padding: 10px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <i href="http://127.0.0.1:8000/temp/staff_home/" class="fas fa-arrow-left" onclick="history.back()"></i>
+    <h1>Completed Works</h1>
+</header>
+
+<main>
+    <h2 class="page-heading">Completed Works</h2>
+
+    <!-- Search & Filter Form -->
+    <form method="GET" class="search-filter">
+        <input type="text" name="search" placeholder="Search by Application ID or Service Type" value="{{ request.GET.search }}">
+        <label for="start_date">From:</label>
+        <input type="date" name="start_date" id="start_date" value="{{ request.GET.start_date }}">
+        <label for="end_date">To:</label>
+        <input type="date" name="end_date" id="end_date" value="{{ request.GET.end_date }}">
+        <button type="submit"><i class="fas fa-search"></i> Search</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Application ID</th>
+                <th>User Name</th>
+                <th>Completed Date</th>
+                <th>Service Type</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for request in completed_requests %}
+            <tr>
+                <td>{{ request.application_id }}</td>
+                <td>{{ request.application.user.firstname }} {{ request.application.user.lastname }}</td>
+                <td>{{ request.application.completed_date }}</td>
+                <td>{{ request.application.service.service_type }}</td>
+                <td>
+                    <a href="/requested_service/view_request/{{ request.application_id }}/" class="btn-view" title="View">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                    <a href="/requested_service/upload_documents/{{ request.application_id }}/" class="btn-adddoc" title="Add Documents">
+                        <i class="fas fa-file-upload"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No completed works found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+
+<footer>
+    &copy; 2025 Completed Works Portal
+</footer>
+
+</body>
+</html>

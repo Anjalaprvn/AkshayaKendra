@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Additional Documents</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #003366;
+    --text-color: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--primary);
+    color: var(--text-color);
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+header i {
+    cursor: pointer;
+    margin-right: 20px;
+    font-size: 24px;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    max-width: 900px;
+    width: 95%;
+    margin: 30px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+h2 {
+    color: var(--primary);
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 28px;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 15px;
+}
+
+.info-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--primary);
+}
+
+.info-section h3 {
+    color: var(--primary);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item .label {
+    font-weight: bold;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.info-item .value {
+    color: #333;
+    font-size: 16px;
+}
+
+.upload-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-group input[type="file"] {
+    padding: 10px;
+}
+
+.form-group small {
+    color: #666;
+    font-size: 13px;
+    display: block;
+    margin-top: 5px;
+}
+
+.existing-documents {
+    margin-top: 30px;
+}
+
+.existing-documents h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.documents-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.documents-list li {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.documents-list li i {
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #002244;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-back {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-back:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+footer {
+    background-color: var(--primary);
+    color: var(--text-color);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 16px;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <i class="fas fa-arrow-left" onclick="window.location.href='/accepted_service/view_completed_work/'"></i>
+    <h1>Upload Additional Documents</h1>
+</header>
+
+<main>
+    <h2><i class="fas fa-upload"></i> Upload Documents</h2>
+
+    <div class="info-section">
+        <h3><i class="fas fa-info-circle"></i> Application Information</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">Application ID</span>
+                <span class="value">#{{ application.application_id }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Service Type</span>
+                <span class="value">{{ application.service.service_type }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Customer</span>
+                <span class="value">{{ application.user.firstname }} {{ application.user.lastname }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Status</span>
+                <span class="value">{{ application.status|upper }}</span>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="upload-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="doc_type"><i class="fas fa-tag"></i> Document Type</label>
+            <input type="text" name="doc_type" id="doc_type" value="Additional Document" required>
+        </div>
+
+        <div class="form-group">
+            <label for="documents"><i class="fas fa-file-upload"></i> Select Documents</label>
+            <input type="file" name="documents[]" id="documents" multiple required accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+            <small>Accepted formats: PDF, Images (JPG, PNG), Word Documents. You can select multiple files.</small>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/accepted_service/view_completed_work/" class="btn btn-back">
+                <i class="fas fa-arrow-left"></i> Cancel
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-upload"></i> Upload Documents
+            </button>
+        </div>
+    </form>
+
+    {% if documents %}
+    <div class="existing-documents">
+        <h3><i class="fas fa-folder-open"></i> Existing Documents</h3>
+        <ul class="documents-list">
+            {% for doc in documents %}
+            <li>
+                <span>
+                    <i class="fas fa-file-pdf"></i>
+                    <strong>{{ doc.doc_type }}</strong> - {{ doc.document.name }}
+                </span>
+                <a href="{{ doc.document.url }}" target="_blank" style="color: var(--primary); text-decoration: none;">
+                    <i class="fas fa-download"></i> Download
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</main>
+
+<footer>© 2025 Akshaya Center - Document Upload Portal</footer>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Committed Work</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #003366;
+    --text-color: #fff;
+    --card-bg: #fff;
+    --card-shadow: rgba(0,0,0,0.1);
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f0ff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header, footer {
+    background-color: var(--primary);
+    color: var(--text-color);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header i, header a.logout-btn {
+    cursor: pointer;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+}
+
+h2.page-heading {
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Grid container */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Card styling */
+.card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--card-shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    color: var(--primary);
+}
+
+.card p {
+    margin: 5px 0;
+}
+
+/* Action buttons */
+.action-btn {
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: #fff;
+    text-decoration: none;
+    margin: 3px 3px 0 0;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-view { background: #007bff; }
+.btn-view:hover { background: #0069d9; }
+
+.btn-reject { background: #dc3545; }
+.btn-reject:hover { background: #b52a37; }
+
+.btn-completed { background: #28a745; }
+.btn-completed:hover { background: #218838; }
+
+.btn-meet { background: #4285F4; }
+.btn-meet:hover { background: #357ae8; }
+
+input.google-meet-input {
+    padding: 5px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+button.save-link {
+    padding: 6px 10px;
+    background: #4285F4;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button.save-link:hover { background: #357ae8; }
+
+footer {
+    text-align: center;
+    font-size: 14px;
+    padding: 10px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <i class="fas fa-arrow-left" onclick="history.back()"></i>
+    <h1>Committed Works</h1>
+    <a href="http://127.0.0.1:8000/" class="logout-btn" title="Logout">
+        <i class="fas fa-sign-out-alt"></i>
+    </a>
+</header>
+
+<main>
+    <h2 class="page-heading">Committed Works</h2>
+
+    <div class="cards-grid">
+        {% for i in req %}
+        <div class="card">
+            <h3>Application ID: {{ i.application.application_id }}</h3>
+            <p><strong>Committed Date:</strong> {{ i.date|date:"M d, Y h:i A" }}</p>
+            <p><strong>Service Type:</strong> {{ i.application.service.service_type }}</p>
+            <p><strong>Service Name:</strong> {{ i.application.service.service_name }}</p>
+            <p><strong>User:</strong> {{ i.application.user.first_name }} {{ i.application.user.last_name }}</p>
+            <p><strong>Status:</strong> <span style="color: orange; font-weight: bold;">{{ i.application.status|upper }}</span></p>
+
+            <!-- Google Meet Link Display -->
+            {% if i.googlemeet %}
+            <p><strong>Google Meet:</strong> 
+                <a href="{{ i.googlemeet }}" target="_blank" style="color: #4285F4;">
+                    <i class="fas fa-video"></i> Join Meeting
+                </a>
+            </p>
+            {% endif %}
+
+            <!-- Actions -->
+            <div style="margin-top: 15px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <a href="{% url 'view_committed_application' i.application.application_id %}"
+                   class="action-btn btn-view" title="View Details">
+                    <i class="fas fa-eye"></i> View
+                </a>
+
+                <a href="{% url 'reject_request' i.application.application_id %}"
+                   class="action-btn btn-reject" title="Reject & Move to Pending"
+                   onclick="return confirm('Are you sure you want to reject this work and move it back to pending?');">
+                    <i class="fas fa-times"></i> Reject
+                </a>
+
+                <a href="{% url 'complete_request' i.application.application_id %}"
+                   class="action-btn btn-completed" title="Mark as Completed"
+                   onclick="return confirm('Are you sure you want to mark this work as completed?');">
+                    <i class="fas fa-check"></i> Complete
+                </a>
+
+                {% if i.googlemeet %}
+                <a href="{{ i.googlemeet }}" target="_blank"
+                   class="action-btn btn-meet" title="Join Google Meet">
+                    <i class="fas fa-video"></i> Meet
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div style="grid-column: 1/-1; text-align: center; padding: 40px; background: white; border-radius: 8px;">
+            <i class="fas fa-inbox" style="font-size: 64px; color: #ccc; margin-bottom: 15px;"></i>
+            <h3 style="color: #666;">No Committed Works</h3>
+            <p style="color: #999;">You don't have any committed works at the moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>
+    &copy; 2025 Committed Works Portal
+</footer>
+
+</body>
+</html>

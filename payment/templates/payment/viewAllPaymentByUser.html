@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKSHAYA - My Payments</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      min-height:100vh; padding-bottom:30px;
+    }
+    .top-bar {
+      width:100%; background: linear-gradient(135deg,#0057b8 0%,#003d82 100%);
+      color:white; display:flex; align-items:center; padding:15px 20px;
+      position:fixed; top:0; left:0; z-index:1000; box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .back-arrow {font-size:26px; color:white; text-decoration:none; font-weight:bold; margin-right:20px; transition: transform 0.3s;}
+    .back-arrow:hover {transform:translateX(-3px);}
+    .logo-container {display:flex; align-items:center; gap:10px;}
+    .logo-container img {height:40px; border-radius:4px; box-shadow:0 2px 5px rgba(0,0,0,0.2);}
+    .logo-text {font-weight:700; font-size:22px; letter-spacing:1px; line-height:1.2;}
+    .logo-text span {display:block; font-size:14px; font-weight:600; opacity:0.9;}
+    .main-content {
+      width:90%; max-width:1000px; margin:100px auto 30px;
+      background:white; border-radius:12px; overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08); padding:25px 30px;
+    }
+    .page-title {
+      color:#0057b8; text-align:center; margin-bottom:25px; padding-bottom:15px; border-bottom:2px solid #f0f5ff; position:relative;
+    }
+    .page-title:after {
+      content:''; position:absolute; bottom:-2px; left:50%; transform:translateX(-50%);
+      width:80px; height:2px; background:#0057b8;
+    }
+    .search-section {background:#f9fafc; padding:20px; border-radius:10px; margin-bottom:30px; box-shadow:0 3px 10px rgba(0,0,0,0.03);}
+    .search-title {font-size:16px; color:#0057b8; margin-bottom:15px; font-weight:600; display:flex; align-items:center; gap:8px;}
+    .search-form {display:flex; gap:15px; flex-wrap:wrap;}
+    .search-group {flex:1; min-width:200px;}
+    .search-group label {display:block; margin-bottom:6px; font-size:13px; color:#555; font-weight:500;}
+    .search-group input {width:100%; padding:12px 15px; border:1px solid #ddd; border-radius:8px; font-size:14px; transition: all 0.3s;}
+    .search-group input:focus {outline:none; border-color:#0057b8; box-shadow:0 0 0 3px rgba(0,87,184,0.1);}
+    .search-button {align-self:flex-end; padding:12px 20px; background: linear-gradient(135deg,#0057b8 0%,#003d82 100%); color:white; border:none; border-radius:8px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:8px; transition:all 0.3s;}
+    .search-button:hover {transform:translateY(-2px); box-shadow:0 5px 15px rgba(0,87,184,0.2);}
+    .payment-container {display:flex; flex-direction:column; gap:20px;}
+    .payment-card {
+      background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);
+      transition:transform 0.3s, box-shadow 0.3s; border-left:4px solid #0057b8; position:relative; overflow:hidden;
+    }
+    .payment-card:hover {transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+    .payment-header {display:flex; justify-content:space-between; margin-bottom:15px; align-items:flex-start;}
+    .payment-id {font-weight:700; color:#0057b8; font-size:16px;}
+    .payment-date {color:#666; font-size:14px; background:#f5f8ff; padding:5px 10px; border-radius:20px;}
+    .payment-body {margin-bottom:15px;}
+    .payment-service {font-size:18px; font-weight:600; color:#333; margin-bottom:8px;}
+    .payment-amount {color:#28a745; font-weight:600; font-size:16px;}
+    .payment-actions {display:flex; gap:15px; border-top:1px solid #f0f0f0; padding-top:15px; margin-top:10px;}
+    .action-btn {display:flex; align-items:center; gap:6px; text-decoration:none; color:#555; font-weight:500; padding:8px 15px; border-radius:6px; transition:all 0.3s; background:#f8f9fa;}
+    .action-btn:hover {background:#0057b8; color:white; transform:translateY(-2px);}
+    .no-data {text-align:center; padding:40px 20px; color:#777;}
+    .no-data i {font-size:50px; margin-bottom:15px; color:#ccc;}
+    .no-data p {font-size:16px; margin-bottom:20px;}
+    @media (max-width:768px){
+      .main-content {width:95%; margin-top:90px; padding:20px 15px;}
+      .search-form {flex-direction:column; gap:12px;}
+      .search-group {width:100%;}
+      .search-button {width:100%; justify-content:center;}
+      .payment-header {flex-direction:column; gap:10px;}
+      .payment-actions {flex-direction:column; gap:10px;}
+      .action-btn {justify-content:center;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="/temp/user_home/" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+    <div class="logo-container">
+      <img src="https://content.jdmagicbox.com/v2/comp/thiruvananthapuram/j5/0471px471.x471.171231230801.f8j5/catalogue/akshaya-centre-vettoor-thiruvananthapuram-ngos-erGEHNhDto.jpg" alt="Akshaya Logo">
+      <div class="logo-text">
+        AKSHAYA
+        <span>Gateway of opportunities</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <h1 class="page-title">My Payments</h1>
+
+    <div class="search-section">
+      <div class="search-title"><i class="fas fa-filter"></i> Filter Payments</div>
+      <form method="get" class="search-form">
+        <div class="search-group">
+          <label for="application_id">Application ID</label>
+          <input type="text" id="application_id" name="application_id" placeholder="Enter application ID" value="{{ search_application_id }}">
+        </div>
+        <div class="search-group">
+          <label for="date">Payment Date</label>
+          <input type="date" id="date" name="date" value="{{ search_date }}">
+        </div>
+        <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        {% if search_application_id or search_date %}
+        <a href="{% url 'viewAllPaymentByUser' %}" class="search-button" style="background: linear-gradient(135deg,#dc3545 0%,#a71d2a 100%); text-decoration: none;"><i class="fa-solid fa-times"></i> Clear</a>
+        {% endif %}
+      </form>
+    </div>
+
+    <div class="payment-container">
+      {% if payments.exists %}
+        {% for i in payments %}
+          <div class="payment-card">
+            <div class="payment-header">
+              <div class="payment-id">Payment ID: {{ i.payment_id }}</div>
+              <div class="payment-date">Date: {{ i.date|date:"d M Y" }}</div>
+            </div>
+            <div class="payment-body">
+              <div class="payment-service">Service: {{ i.application.service.service_type }}</div>
+              <div class="payment-service">Application ID: {{ i.application.application_id }}</div>
+              <div class="payment-amount">Amount: ₹{{ i.application.service.total_fee }}</div>
+              <div class="payment-amount">Payment Method: {{ i.payment_method|upper }}</div>
+            </div>
+            <div class="payment-actions">
+              <a href="{% url 'receipt' i.payment_id %}" class="action-btn"><i class="fa-solid fa-eye"></i> View Receipt</a>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="no-data">
+          <i class="fa-regular fa-file-alt"></i>
+          <p>No payments found</p>
+          <p>Try adjusting your search filters or make your first payment</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>

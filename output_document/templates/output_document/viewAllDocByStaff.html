@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Uploaded Documents</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: url("https://wallpapers.com/images/file/blue-ombre-background-2060-x-1545-uiz7kvwhu1fy7fwj.jpg") no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+    }
+
+    /* Blur overlay */
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        backdrop-filter: blur(10px);
+        background: rgba(0,0,0,0.2);
+        z-index: 0;
+    }
+
+    header, footer, .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Header */
+    header {
+        background-color: rgba(13, 74, 135, 0.95);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    header a {
+        color: white;
+        text-decoration: none;
+        margin-right: 15px;
+        font-size: 20px;
+    }
+
+    header a:hover { color: #ffcc00; }
+
+    /* Container fills remaining screen */
+    .container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 30px 20px;
+    }
+
+    .content-box {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 30px 25px;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 1000px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+        color: #0d4a87;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .search-section {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    input[type="search"], input[type="date"] {
+        padding: 8px 10px;
+        border: 1px solid #0d4a87;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    button {
+        background-color: #0d4a87;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    button:hover { background-color: #09355f; }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        border: 1px solid #cce0ff;
+        padding: 12px 10px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    th {
+        background-color: #0d4a87;
+        color: white;
+    }
+
+    tr:nth-child(even) { background-color: #f0f8ff; }
+
+    a.view-icon {
+        background-color: #0d4a87;
+        color: white;
+        padding: 6px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    a.view-icon:hover { background-color: #09355f; }
+
+    /* Footer */
+    footer {
+        background-color: rgba(13, 74, 135, 0.95);
+        color: white;
+        text-align: center;
+        padding: 12px;
+        font-size: 14px;
+        margin-top: auto;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="home.html"><i class="fa fa-arrow-left"></i></a>
+
+</header>
+
+<div class="container">
+    <div class="content-box">
+        <h2>Uploaded Documents</h2>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <input type="search" id="searchApplication" placeholder="Search by Application ID">
+            <input type="date" id="searchDate">
+            <button onclick="searchDocument()"><i class="fa fa-search"></i> Search</button>
+        </div>
+
+        <!-- Uploaded Documents Table -->
+        <table id="uploadedDocuments">
+            <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Service Type</th>
+                    <th>Upload Date</th>
+                    <th>Document Name</th>
+                    <th>View</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in out %}
+                <tr>
+                   <td>{{ i.application_id }}</td>
+<td>{{ i.service_type }}</td>
+<td>{{ i.upload_date }}</td>
+<td>{{ i.document_name }}</td>
+<td><a href="{{ i.document_url }}" target="_blank" class="view-icon"><i class="fa fa-eye"></i></a></td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function searchDocument() {
+    const appInput = document.getElementById('searchApplication').value.toLowerCase();
+    const dateInput = document.getElementById('searchDate').value;
+    const table = document.getElementById('uploadedDocuments');
+    const tr = table.getElementsByTagName('tr');
+
+    for (let i = 1; i < tr.length; i++) {
+        const tdApp = tr[i].getElementsByTagName('td')[0];
+        const tdDate = tr[i].getElementsByTagName('td')[2];
+        let appMatch = true, dateMatch = true;
+
+        if (tdApp && appInput) {
+            const txtValue = tdApp.textContent || tdApp.innerText;
+            appMatch = txtValue.toLowerCase().includes(appInput);
+        }
+        if (tdDate && dateInput) {
+            const txtDate = tdDate.textContent || tdDate.innerText;
+            dateMatch = txtDate === dateInput;
+        }
+
+        tr[i].style.display = (appMatch && dateMatch) ? '' : 'none';
+    }
+}
+</script>
+
+<footer>© 2025 Government Services. All Rights Reserved.</footer>
+
+</body>
+</html>

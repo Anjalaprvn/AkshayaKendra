@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #003366;
+    --text-color: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f0ff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header, footer {
+    background-color: var(--primary);
+    color: var(--text-color);
+    padding: 15px 20px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+}
+
+header i {
+    cursor: pointer;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+h2.page-heading {
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+form input[type="text"],
+form input[type="file"],
+form select {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+form select {
+    background: white;
+    cursor: pointer;
+    width: 100%;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0, 51, 102, 0.1);
+}
+
+.form-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid var(--primary);
+}
+
+.form-info .label {
+    font-weight: bold;
+    color: #666;
+    font-size: 14px;
+}
+
+.form-info .value {
+    color: #333;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #002244;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+footer {
+    text-align: center;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <i class="fas fa-arrow-left" onclick="window.location.href='/output_document/viewUploadedFilesStaff/'"></i>
+    <h1>Edit Document</h1>
+</header>
+
+<main>
+    <h2 class="page-heading"><i class="fas fa-edit"></i> Edit Output Document</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-info">
+            <div class="label">Document ID</div>
+            <div class="value">#{{ document.output_doc_id }}</div>
+        </div>
+
+        <div class="form-group">
+            <label for="application_id"><i class="fas fa-file"></i> Select Application</label>
+            <select name="application_id" id="application_id" required>
+                {% for work in completed_works %}
+                <option value="{{ work.application.application_id }}" {% if work.application.application_id == document.application_id %}selected{% endif %}>
+                    App #{{ work.application.application_id }} - {{ work.application.service.service_type }} 
+                    (User: {{ work.application.user.firstname }} {{ work.application.user.lastname }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="doc_type"><i class="fas fa-tag"></i> Document Type</label>
+            <input type="text" name="doc_type" id="doc_type" value="{{ document.doc_type }}" required>
+        </div>
+
+        <div class="form-info">
+            <div class="label">Current File</div>
+            <div class="value">{{ document.doc }}</div>
+        </div>
+
+        <div class="form-group">
+            <label for="document"><i class="fas fa-file-upload"></i> Update Document (Optional)</label>
+            <input type="file" name="document" id="document" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+            <small style="color: #666; margin-top: 5px;">Accepted: PDF, Images (JPG, PNG), Word Documents</small>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Changes
+            </button>
+            <a href="/output_document/viewUploadedFilesStaff/" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </div>
+    </form>
+</main>
+
+<footer>
+    &copy; 2025 Document Management Portal
+</footer>
+
+</body>
+</html>

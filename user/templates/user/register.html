@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKSHAYA - Registration Form</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { 
+      margin:0; 
+      padding:0; 
+      box-sizing:border-box; 
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height:100vh;
+      padding:20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .top-bar {
+      width:100%;
+      max-width:900px;
+      background: linear-gradient(to right, #0057b8, #0083ff);
+      color:white;
+      display:flex;
+      align-items:center;
+      padding:12px 20px;
+      border-radius:10px 10px 0 0;
+      box-shadow: 0 4px 12px rgba(0, 87, 184, 0.2);
+      margin-bottom: 20px;
+    }
+    
+    .back-arrow {
+      font-size:22px;
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+      margin-right:15px;
+      transition: transform 0.2s;
+    }
+    
+    .back-arrow:hover {
+      transform: translateX(-3px);
+    }
+    
+    .logo-container {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    
+    .logo-container img {
+      height:36px;
+      border-radius:6px;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    
+    .logo-text {
+      font-weight:700;
+      font-size:20px;
+      letter-spacing:0.5px;
+      line-height:1.2;
+    }
+    
+    .logo-text span {
+      display:block;
+      font-size:12px;
+      font-weight:500;
+      opacity: 0.9;
+    }
+    
+    .form-container {
+      width:100%;
+      max-width:900px;
+      background:#ffffff;
+      border-radius:0 0 10px 10px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    
+    .registration-form {
+      padding:40px 30px 30px;
+    }
+    
+    .form-section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #f9fbfd;
+      border-radius: 8px;
+      border-left: 4px solid #0057b8;
+      transition: all 0.3s ease;
+    }
+    
+    .form-section:hover {
+      background: #f0f7ff;
+      box-shadow: 0 4px 12px rgba(0, 87, 184, 0.08);
+    }
+    
+    .section-title {
+      color:#0057b8;
+      font-size:16px;
+      margin-bottom:18px;
+      padding-bottom:10px;
+      border-bottom:2px solid rgba(0, 87, 184, 0.1);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .section-title::before {
+      content: "✓";
+      background: #0057b8;
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    
+    .form-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-bottom:15px;
+    }
+    
+    .form-group {
+      flex:1;
+      min-width:200px;
+    }
+    
+    .form-group label {
+      display:block;
+      margin-bottom:6px;
+      font-weight:600;
+      color:#333;
+      font-size:13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .form-group label::after {
+      content: "*";
+      color: #ff4757;
+      font-size: 12px;
+    }
+    
+    .form-group input, .form-group select {
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #e1e5eb;
+      border-radius:6px;
+      font-size:14px;
+      transition: all 0.3s;
+      background: white;
+    }
+    
+    .form-group input:focus, .form-group select:focus {
+      outline:none;
+      border-color:#0057b8;
+      box-shadow: 0 0 0 3px rgba(0, 87, 184, 0.1);
+    }
+    
+    .form-group input.error, .form-group select.error {
+      border-color:#ff4757;
+      background: #fff5f5;
+    }
+    
+    .error-text {
+      color:#ff4757;
+      font-size:11px;
+      margin-top:5px;
+      display:none;
+      font-weight: 500;
+    }
+    
+    .radio-group {
+      display:flex;
+      gap:15px;
+      padding: 5px 0;
+    }
+    
+    .radio-option {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+      cursor: pointer;
+    }
+    
+    .radio-option input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    
+    .form-note {
+      font-size:11px;
+      color:#666;
+      margin-top:6px;
+      font-style:italic;
+      line-height: 1.4;
+    }
+    
+    .password-requirements {
+      font-size:11px;
+      color:#666;
+      margin-top:8px;
+      line-height:1.5;
+      background-color:#f8fafc;
+      padding:10px;
+      border-radius:6px;
+      border-left:3px solid #0057b8;
+      margin-bottom: 5px;
+    }
+    
+    .form-actions {
+      margin:30px 0 20px;
+      text-align: center;
+    }
+    
+    .submit-btn {
+      width:100%;
+      max-width:500px;
+      margin:0 auto;
+      display:block;
+      padding:14px;
+      background: linear-gradient(to right, #0057b8, #0083ff);
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+    
+    .submit-btn:hover {
+      background: linear-gradient(to right, #004494, #0066cc);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 87, 184, 0.3);
+    }
+    
+    .login-link {
+      text-align:center;
+      margin-top:15px;
+      font-size:13px;
+      color: #666;
+    }
+    
+    .login-link a {
+      color:#0057b8;
+      text-decoration:none;
+      font-weight:600;
+      transition: color 0.2s;
+    }
+    
+    .login-link a:hover {
+      color:#004494;
+      text-decoration: underline;
+    }
+    
+    .error-message {
+      color: #ff4757;
+      font-weight:600;
+      margin-bottom:20px;
+      padding:12px;
+      background:#fff5f5;
+      border-radius:6px;
+      border-left:4px solid #ff4757;
+      font-size:14px;
+    }
+    
+    .success-message {
+      color:#2ed573;
+      font-weight:600;
+      margin-bottom:20px;
+      padding:12px;
+      background:#f1fff7;
+      border-radius:6px;
+      border-left:4px solid #2ed573;
+      font-size:14px;
+    }
+    
+    @media (max-width:768px){
+      .form-row{
+        flex-direction:column;
+        gap:12px;
+      }
+      .form-group {
+        min-width:100%;
+      }
+      .registration-form {
+        padding:25px 20px 20px;
+      }
+      .form-section {
+        padding: 15px;
+      }
+      body {
+        padding: 10px;
+      }
+    }
+    
+    @media (max-width:480px){
+      .top-bar {
+        padding:10px 15px;
+      }
+      .logo-text {
+        font-size:18px;
+      }
+      .logo-text span {
+        font-size:11px;
+      }
+    }
+    
+    /* Animation for form sections */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-section {
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    /* Style for required fields asterisk exception */
+    .form-group label.optional::after {
+      content: "";
+    }
+    
+    /* Custom select arrow */
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230057b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      padding-right: 35px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="/temp/mainpage./" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+    <div class="logo-container">
+      <img src="https://content.jdmagicbox.com/v2/comp/thiruvananthapuram/j5/0471px471.x471.171231230801.f8j5/catalogue/akshaya-centre-vettoor-thiruvananthapuram-ngos-erGEHNhDto.jpg" alt="Akshaya Logo">
+      <div class="logo-text">AKSHAYA <span>Gateway of opportunities</span></div>
+    </div>
+  </div>
+  
+  <div class="form-container">
+    <div class="registration-form">
+      {% if messages %}
+        <div>
+          {% for message in messages %}
+            <p style="color: {% if message.tags == 'error' %}red{% elif message.tags == 'success' %}green{% else %}black{% endif %};
+                      font-weight: bold; margin-bottom: 15px; padding:12px; background:{% if message.tags == 'error' %}#fff5f5{% elif message.tags == 'success' %}#f1fff7{% else %}#f8f9fa{% endif %}; 
+                      border-radius:6px; border-left:4px solid {% if message.tags == 'error' %}#ff4757{% elif message.tags == 'success' %}#2ed573{% else %}#0057b8{% endif %};">
+              {{ message }}
+            </p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" action="/user/register_user/">
+        {% csrf_token %}
+        
+        {% if error %}
+          <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <!-- Personal info -->
+        <div class="form-section">
+          <h2 class="section-title">Personal Information</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" name="firstname" required placeholder="Enter your first name">
+            </div>
+            <div class="form-group">
+              <label class="optional">Last Name</label>
+              <input type="text" name="lastname" placeholder="Enter your last name">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Gender</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" name="gender" value="male" required> 
+                  <span>Male</span>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" name="gender" value="female"> 
+                  <span>Female</span>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" name="gender" value="other"> 
+                  <span>Other</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select name="category" required>
+                <option value="">--Select Category--</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="OEC">OEC</option>
+                <option value="General">General</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" name="dob" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>House No/Name</label>
+              <input type="text" name="house" required placeholder="Enter house number/name">
+            </div>
+            <div class="form-group">
+              <label>Place</label>
+              <input type="text" name="place" required placeholder="Enter your locality">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>District</label>
+              <select name="district" required>
+                <option value="">--Select District--</option>
+                <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                <option value="Kollam">Kollam</option>
+                <option value="Pathanamthitta">Pathanamthitta</option>
+                <option value="Alappuzha">Alappuzha</option>
+                <option value="Kottayam">Kottayam</option>
+                <option value="Idukki">Idukki</option>
+                <option value="Ernakulam">Ernakulam</option>
+                <option value="Thrissur">Thrissur</option>
+                <option value="Palakkad">Palakkad</option>
+                <option value="Malappuram">Malappuram</option>
+                <option value="Kozhikode">Kozhikode</option>
+                <option value="Wayanad">Wayanad</option>
+                <option value="Kannur">Kannur</option>
+                <option value="Kasaragod">Kasaragod</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Pincode</label>
+              <input type="text" name="pincode" required placeholder="6-digit pincode" pattern="[0-9]{6}" maxlength="6">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Mobile No</label>
+              <input type="tel" name="mobile" id="mobile" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile number">
+              <div class="error-text" id="mobile-error">Enter valid 10-digit mobile number starting with 6-9</div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" id="email" required placeholder="your.email@example.com">
+              <div class="error-text" id="email-error">Enter a valid email address</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account credentials -->
+        <div class="form-section">
+          <h2 class="section-title">Account Credentials</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" name="password" id="password" minlength="8" required placeholder="At least 8 characters">
+              <div class="password-requirements">Password must be at least 8 characters long</div>
+              <div class="error-text" id="password-error">Password must be at least 8 characters</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-user-plus" style="margin-right: 8px;"></i>CREATE ACCOUNT
+          </button>
+          <div class="login-link">
+            Already have an account? <a href="/login/login/">Login here</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Email validation
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('email-error');
+    
+    emailInput.addEventListener('blur', function() {
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailPattern.test(this.value) && this.value) {
+        this.classList.add('error');
+        emailError.style.display = 'block';
+      } else {
+        this.classList.remove('error');
+        emailError.style.display = 'none';
+      }
+    });
+
+    // Mobile validation
+    const mobileInput = document.getElementById('mobile');
+    const mobileError = document.getElementById('mobile-error');
+    
+    mobileInput.addEventListener('input', function() {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+    });
+    
+    mobileInput.addEventListener('blur', function() {
+      const mobilePattern = /^[6-9][0-9]{9}$/;
+      if (!mobilePattern.test(this.value) && this.value) {
+        this.classList.add('error');
+        mobileError.style.display = 'block';
+      } else {
+        this.classList.remove('error');
+        mobileError.style.display = 'none';
+      }
+    });
+
+    // Password validation
+    const passwordInput = document.getElementById('password');
+    const passwordError = document.getElementById('password-error');
+    
+    passwordInput.addEventListener('blur', function() {
+      if (this.value.length < 8 && this.value) {
+        this.classList.add('error');
+        passwordError.style.display = 'block';
+      } else {
+        this.classList.remove('error');
+        passwordError.style.display = 'none';
+      }
+    });
+
+    // Form submission validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      const mobilePattern = /^[6-9][0-9]{9}$/;
+      
+      let isValid = true;
+      
+      if (!emailPattern.test(emailInput.value)) {
+        emailInput.classList.add('error');
+        emailError.style.display = 'block';
+        isValid = false;
+      }
+      
+      if (!mobilePattern.test(mobileInput.value)) {
+        mobileInput.classList.add('error');
+        mobileError.style.display = 'block';
+        isValid = false;
+      }
+      
+      if (passwordInput.value.length < 8) {
+        passwordInput.classList.add('error');
+        passwordError.style.display = 'block';
+        isValid = false;
+      }
+      
+      if (!isValid) {
+        e.preventDefault();
+        alert('Please fix all validation errors before submitting.');
+      }
+    });
+    
+    // Add placeholder styling for date input
+    const dobInput = document.querySelector('input[name="dob"]');
+    dobInput.addEventListener('focus', function() {
+      this.type = 'date';
+    });
+    
+    dobInput.addEventListener('blur', function() {
+      if (!this.value) {
+        this.type = 'text';
+      }
+    });
+    
+    // Initialize date field
+    if (!dobInput.value) {
+      dobInput.type = 'text';
+      dobInput.placeholder = 'Select your date of birth';
+    }
+  </script>
+</body>
+</html>

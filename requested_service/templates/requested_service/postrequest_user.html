@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Request Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* General Reset & Layout */
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: url("https://tse1.mm.bing.net/th/id/OIP.bjKHhUKkprhuZAIE2VH7_wHaFj?pid=Api&P=0&h=180") no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+    }
+
+    header, footer, main {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Header */
+    header {
+        background-color: rgba(13, 74, 135, 0.95);
+        color: white;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        font-size: 20px;
+        font-weight: 500;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    header a {
+        color: white;
+        text-decoration: none;
+        font-size: 22px;
+        margin-right: 10px;
+        transition: 0.3s;
+    }
+
+    header a:hover {
+        color: #ffcc00;
+        transform: scale(1.1);
+    }
+
+    /* Footer */
+    footer {
+        background-color: rgba(13, 74, 135, 0.95);
+        color: white;
+        text-align: center;
+        padding: 14px;
+        font-size: 14px;
+        margin-top: auto;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+    }
+
+    /* Main Form Container */
+    main {
+        flex: 1;
+        padding: 30px;
+        max-width: 720px;
+        width: 95%;
+        margin: 40px auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        backdrop-filter: blur(5px);
+    }
+
+    h2 {
+        color: #0d4a87;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 30px;
+        letter-spacing: 0.5px;
+        font-weight: 700;
+    }
+
+    /* Form Styles */
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        color: #0d2d4a;
+        font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1.5px solid #cfd9e8;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background: #f9fbff;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #0d4a87;
+        box-shadow: 0 0 8px rgba(13,74,135,0.25);
+        background: #fff;
+        outline: none;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    input[type="file"] {
+        padding: 8px;
+        background: #f4f8ff;
+    }
+
+    /* Add Document Button */
+    .add-btn {
+        align-self: flex-start;
+        background: #e9f1ff;
+        color: #0d4a87;
+        border: 1.5px solid #0d4a87;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .add-btn:hover {
+        background: #0d4a87;
+        color: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .remove-btn {
+        color: #d9534f;
+        cursor: pointer;
+        font-size: 18px;
+        margin-left: 8px;
+        transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+        color: #b52b27;
+        transform: scale(1.1);
+    }
+
+    /* Submit Button */
+    .submit-btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(90deg, #0d4a87, #09355f);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(13, 74, 135, 0.3);
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(90deg, #09355f, #0d4a87);
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(13, 74, 135, 0.4);
+    }
+
+    /* Success Message */
+    .success-msg {
+        text-align: center;
+        color: green;
+        font-weight: 600;
+        background: #eafae9;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #c2f0c0;
+    }
+
+    /* Smooth animations */
+    .fade-in {
+        animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="/service/userservice_view/"><i class="fas fa-arrow-left"></i></a>
+    <span>Service Request</span>
+</header>
+
+<main class="fade-in">
+    <h2>Upload Documents</h2>
+
+    {% if msg %}
+        <p class="success-msg">{{ msg }}</p>
+    {% endif %}
+    
+    {% if required_docs %}
+    <div style="background: #e7f3ff; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #0d4a87;">
+        <h3 style="color: #0d4a87; margin-top: 0;"><i class="fas fa-list-check"></i> Required Documents</h3>
+        <ul style="margin: 10px 0; padding-left: 20px; color: #333;">
+            {% for doc in required_docs %}
+            <li style="margin: 8px 0; font-size: 15px;">
+                <strong>{{ doc.document }}</strong> 
+                {% if doc.field_type == 'file' %}
+                    <span style="color: #0d4a87;">(File Upload)</span>
+                {% else %}
+                    <span style="color: #28a745;">(Text Input)</span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        <small style="color: #666;"><i class="fas fa-info-circle"></i> Please provide all the above mentioned information</small>
+    </div>
+    {% endif %}
+
+    <form id="serviceRequestForm" method="POST" enctype="multipart/form-data" action="{% url 'post_serviceRequest' id=service.service_id %}">
+        {% csrf_token %}
+
+        <div id="documentContainer">
+            {% if required_docs %}
+                {% for doc in required_docs %}
+                <div class="form-group">
+                    <label for="doc_{{ forloop.counter }}">{{ doc.document }} 
+                        {% if doc.field_type == 'file' %}
+                            <span style="color: #0d4a87; font-size: 13px;">(Upload File)</span>
+                        {% else %}
+                            <span style="color: #28a745; font-size: 13px;">(Enter Text)</span>
+                        {% endif %}
+                    </label>
+                    {% if doc.field_type == 'file' %}
+                        <input type="file" id="doc_{{ forloop.counter }}" name="documents[]" required>
+                        <input type="hidden" name="doc_type[]" value="{{ doc.document }}">
+                        <input type="hidden" name="doc_field_type[]" value="file">
+                    {% else %}
+                        <input type="text" id="doc_{{ forloop.counter }}" name="doc_text[]" class="form-input" 
+                               placeholder="Enter {{ doc.document }}" required style="margin-bottom:0;">
+                        <input type="hidden" name="doc_type[]" value="{{ doc.document }}">
+                        <input type="hidden" name="doc_field_type[]" value="text">
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="form-group">
+                    <label for="documents_1">Document 1</label>
+                    <input type="file" id="documents_1" name="documents[]" required>
+                    <input type="hidden" name="doc_type[]" value="Document 1">
+                    <input type="hidden" name="doc_field_type[]" value="file">
+                </div>
+            {% endif %}
+        </div>
+
+        <button type="button" class="add-btn" id="addDocumentBtn">
+            <i class="fas fa-plus-circle"></i> Add Another Document
+        </button>
+
+        <div class="form-group">
+            <label for="description">Description (optional)</label>
+            <textarea id="description" name="description" placeholder="Enter details if needed"></textarea>
+        </div>
+
+        <input type="hidden" id="request_date" name="date">
+
+        <button type="submit" class="submit-btn">Submit Request</button>
+    </form>
+</main>
+
+<footer>
+    © 2025 Government Services. All Rights Reserved.
+</footer>
+
+<script>
+    // Auto-fill current date
+    document.getElementById("request_date").value = new Date().toISOString().split('T')[0];
+
+    // Dynamic document upload fields
+    const container = document.getElementById("documentContainer");
+    const addBtn = document.getElementById("addDocumentBtn");
+    let count = {{ required_docs|length|default:1 }};
+
+    addBtn.addEventListener("click", () => {
+        count++;
+        const div = document.createElement("div");
+        div.classList.add("form-group", "fade-in");
+        div.innerHTML = `
+            <label for="documents_${count}">Additional Document ${count}</label>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <input type="file" id="documents_${count}" name="documents[]" required>
+                <input type="hidden" name="doc_type[]" value="Additional Document ${count}">
+                <i class="fas fa-trash remove-btn" title="Remove" onclick="removeDocument(this)"></i>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+
+    function removeDocument(element) {
+        element.closest(".form-group").remove();
+    }
+</script>
+
+</body>
+</html>

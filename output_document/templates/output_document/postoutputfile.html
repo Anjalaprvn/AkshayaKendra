@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Documents</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #003366;
+    --text-color: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6f0ff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header, footer {
+    background-color: var(--primary);
+    color: var(--text-color);
+    padding: 15px 20px;
+}
+
+header i {
+    cursor: pointer;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+}
+
+h2.page-heading {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Upload Form - row by row */
+form {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    gap: 20px;
+}
+
+form label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+form input[type="text"],
+form input[type="date"],
+form input[type="file"],
+form select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+form select {
+    background: white;
+    cursor: pointer;
+}
+
+form select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0, 51, 102, 0.1);
+}
+
+form button {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    align-self: flex-start;
+    height: 42px;
+}
+
+form button:hover {
+    background: #002244;
+}
+
+footer {
+    text-align: center;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <i class="fas fa-arrow-left" onclick="history.back()"></i>
+    <h1>Upload Documents</h1>
+</header>
+
+<main>
+    <h2 class="page-heading">Upload Documents</h2>
+
+    {% if error %}
+    <div style="background: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+
+    {% if completed_works %}
+    <!-- Upload Form -->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="application_id">Select Completed Work</label>
+            <select name="application_id" id="application_id" required>
+                <option value="">-- Select a completed application --</option>
+                {% for work in completed_works %}
+                <option value="{{ work.application.application_id }}">
+                    App #{{ work.application.application_id }} - {{ work.application.service.service_type }} 
+                    (User: {{ work.application.user.firstname }} {{ work.application.user.lastname }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="upload_date">Upload Date</label>
+            <input type="date" name="upload_date" id="upload_date" value="{{ today }}">
+        </div>
+
+        <div class="form-group">
+            <label for="doc_type">Document Type</label>
+            <input type="text" name="doc_type" id="doc_type" value="Output Document" required>
+        </div>
+
+        <div class="form-group">
+            <label for="document">Select Document</label>
+            <input type="file" name="document" id="document" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required>
+            <small style="color: #666; margin-top: 5px; display: block;">Accepted: PDF, Images (JPG, PNG), Word Documents</small>
+        </div>
+
+        <button type="submit">Upload</button>
+    </form>
+    {% else %}
+    <div style="background: #fff3cd; color: #856404; padding: 20px; border-radius: 5px; text-align: center;">
+        <i class="fas fa-info-circle" style="font-size: 48px; margin-bottom: 10px;"></i>
+        <h3>No Completed Works Found</h3>
+        <p>You don't have any completed works yet. Complete a work before uploading output documents.</p>
+        <br>
+        <a href="/temp/staff_home/" style="background: var(--primary); color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div>
+    {% endif %}
+
+</main>
+
+<footer>
+    &copy; 2025 Document Upload Portal
+</footer>
+
+</body>
+</html>

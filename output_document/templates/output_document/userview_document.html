@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Documents - Akshaya Services</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background:url('https://cdn.wallpapersafari.com/15/54/xari2t.jpg');
+    }
+
+    header, footer, .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    header {
+        background-color: #0d4a87;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    header a {
+        color: white;
+        text-decoration: none;
+        margin-right: 15px;
+        font-size: 20px;
+    }
+
+    header a:hover { color: #ffcc00; }
+
+    .container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        padding: 30px 15px;
+        box-sizing: border-box;
+    }
+
+    .content-box {
+        width: 100%;
+        max-width: 1000px;
+        background: #fff;
+        padding: 30px 25px;
+        border-radius: 10px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        border: 1px solid #ddd;
+    }
+
+    h2 {
+        text-align: center;
+        color: #0d4a87;
+        margin-bottom: 25px;
+    }
+
+    .search-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+        justify-content: flex-start;
+    }
+
+    input[type="search"] {
+        padding: 8px 10px;
+        border: 1px solid #0d4a87;
+        border-radius: 5px;
+        font-size: 14px;
+        width: 250px;
+    }
+
+    button.search-btn {
+        background-color: #0d4a87;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+
+    button.search-btn:hover { background-color: #09355f; }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        border: 1px solid #cce0ff;
+        padding: 12px 10px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    th {
+        background-color: #0d4a87;
+        color: white;
+    }
+
+    tr:nth-child(even) { background-color: #f9faff; }
+
+    .download-btn {
+        background-color: #0d4a87;
+        color: white;
+        padding: 6px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .download-btn:hover { background-color: #09355f; }
+
+    footer {
+        background-color: #0d4a87;
+        color: white;
+        text-align: center;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+        th, td { font-size: 12px; padding: 8px; }
+        input[type="search"] { width: 100%; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="home.html"><i class="fa fa-arrow-left"></i></a>
+    View Uploaded Documents
+</header>
+
+<div class="container">
+    <div class="content-box">
+        <h2>Documents</h2>
+
+        <div class="search-section">
+            <input type="search" id="searchApplication" placeholder="Search by Application ID" onkeypress="checkEnter(event)">
+            <button class="search-btn" onclick="searchDocument()"><i class="fa fa-search"></i></button>
+        </div>
+
+        <table id="documentsTable">
+            <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Service Type</th>
+                    <th>Upload Date</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in out %}
+                <tr>
+                    <td>{{ i.request_id }}</td>
+                    <td>{{ i.service_type }}</td>
+                    <td>{{ i.date }}</td>
+                    <td>
+                        <a href="{{ i.document.url }}" download class="download-btn">
+                            <i class="fa fa-download"></i> Download
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No documents uploaded yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function searchDocument() {
+        const input = document.getElementById('searchApplication').value.toLowerCase();
+        const table = document.getElementById('documentsTable');
+        const tr = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < tr.length; i++) {
+            const td = tr[i].getElementsByTagName('td')[0];
+            if (td) {
+                const txtValue = td.textContent || td.innerText;
+                tr[i].style.display = txtValue.toLowerCase().includes(input) ? '' : 'none';
+            }
+        }
+    }
+
+    function checkEnter(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            searchDocument();
+        }
+    }
+</script>
+
+<footer>© 2025 Akshaya Services. All Rights Reserved.</footer>
+
+</body>
+</html>

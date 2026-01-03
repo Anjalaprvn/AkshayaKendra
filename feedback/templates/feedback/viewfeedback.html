@@ -1,0 +1,209 @@
+{% extends "temp/admin_home.html" %}
+{% block content %}
+
+<style>
+.main {
+    margin-left: 260px; /* Sidebar width */
+    flex: 1;
+    padding: 40px 60px;
+    min-height: 100vh;
+    background: #f9fcff;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    color: #0d4a87;
+    margin-bottom: 25px;
+}
+
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-container input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cfd9e8;
+    font-size: 14px;
+}
+
+.feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.feedback-card {
+    background: #f5f7fa;
+    border-left: 6px solid #0d4a87;
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.feedback-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.feedback-info p {
+    margin: 6px 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.feedback-info strong {
+    color: #0d4a87;
+}
+
+/* Modal / Description Box */
+#feedbackModal {
+    display: none; /* hidden initially */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 1000;
+    width: 400px;
+    max-width: 90%;
+    animation: fadeInModal 0.3s ease;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: translate(-50%, -60%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+#feedbackModal p {
+    font-size: 15.5px;
+    color: #222;
+    line-height: 1.5;
+}
+
+/* Close button at bottom center */
+#feedbackModal .close-btn {
+    display: block;
+    width: 80px;
+    margin: 20px auto 0 auto; /* top margin 20px, horizontally centered */
+    padding: 8px 0;
+    background: #0d4a87;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Modal Overlay */
+#modalOverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+}
+
+.no-feedback {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    margin-top: 20px;
+    grid-column: 1 / -1;
+}
+</style>
+
+<div class="main">
+    <div class="container">
+        <h2>All Feedbacks</h2>
+
+        <div class="search-container">
+            <input type="text" id="feedbackSearch" placeholder="Search by Application ID or User ID" onkeyup="filterFeedback()">
+            <input type="date" id="dateFilter" onchange="filterFeedback()">
+        </div>
+
+        <div id="feedbackGrid" class="feedback-grid">
+            {% for i in fe %}
+            <div class="feedback-card" onclick="showFeedback('{{ i.feedback|escapejs }}')">
+                <div class="feedback-info">
+                    <p><strong>Feedback ID:</strong> {{ i.feedback_id }}</p>
+                    <p><strong>Application ID:</strong> {{ i.application.application_id }}</p>
+                    <p><strong>User:</strong> {{ i.user.firstname }} {{ i.user.lastname }} (ID: {{ i.user.user_id }})</p>
+                    <p><strong>Date:</strong> {{ i.date|date:'Y-m-d H:i' }}</p>
+                    <!-- Fixed: Using 'raing' instead of 'rating' to match database field -->
+                    <p><strong>Rating:</strong> {{ i.raing }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p class="no-feedback">No feedbacks found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Modal Overlay -->
+<div id="modalOverlay" onclick="closeFeedback()"></div>
+
+<!-- Feedback Modal -->
+<div id="feedbackModal">
+    <p id="modalText"></p>
+    <div class="close-btn" onclick="closeFeedback()">Close</div>
+</div>
+
+<script>
+function filterFeedback() {
+    const searchText = document.getElementById("feedbackSearch").value.toLowerCase();
+    const dateFilter = document.getElementById("dateFilter").value;
+    const cards = document.querySelectorAll(".feedback-card");
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const matchesSearch = text.includes(searchText);
+        const matchesDate = !dateFilter || text.includes(dateFilter);
+        card.style.display = (matchesSearch && matchesDate) ? "" : "none";
+    });
+
+    closeFeedback(); // close modal if filtering
+}
+
+function showFeedback(feedbackText) {
+    document.getElementById("modalText").innerText = feedbackText;
+    document.getElementById("feedbackModal").style.display = "block";
+    document.getElementById("modalOverlay").style.display = "block";
+}
+
+function closeFeedback() {
+    document.getElementById("feedbackModal").style.display = "none";
+    document.getElementById("modalOverlay").style.display = "none";
+}
+</script>
+
+{% endblock %}

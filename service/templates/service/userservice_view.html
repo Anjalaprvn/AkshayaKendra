@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Services</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  html, body { margin:0; padding:0; height:100%; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f9fafc; }
+  .page-wrapper { min-height:100%; display:flex; flex-direction:column; }
+
+  .top-bar { background:linear-gradient(90deg,#1e3a8a,#2563eb); height:60px; display:flex; align-items:center; padding:0 20px; color:white; }
+  .back-arrow { font-size:24px; color:white; text-decoration:none; margin-right:15px; }
+  .back-arrow:hover { color:#ffcc00; }
+
+  .page-title { font-size:24px; font-weight:bold; color:#1e3a8a; margin:20px; display:flex; align-items:center; gap:10px; }
+  .page-title i { font-size:28px; color:#1e3a8a; }
+
+  .search-bar { margin:0 0 20px 20px; position:relative; width:500px; max-width:95%; }
+  .search-bar input { width:100%; padding:12px 45px 12px 15px; font-size:16px; border-radius:25px; border:2px solid #1e3a8a; outline:none; }
+  .search-bar i { position:absolute; right:15px; top:50%; transform:translateY(-50%); color:#1e3a8a; font-size:18px; }
+
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:40px; padding:0 20px 40px 20px; }
+
+  .card {
+    background:white; border-radius:16px; padding:20px; text-align:center;
+    border:1px solid #e2e8f0; height:320px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:transform 0.3s, box-shadow 0.3s;
+    cursor:pointer; display:flex; flex-direction:column; justify-content:flex-start;
+  }
+  .card:hover { transform:translateY(-6px); box-shadow:0 12px 20px rgba(0,0,0,0.15); }
+
+  .card img { width:110px; height:110px; object-fit:contain; border-radius:50%; margin:0 auto 15px auto; display:block; background:#f1f5f9; padding:12px; box-shadow:0 4px 10px rgba(30,58,138,0.2); }
+
+  .card h3 { margin:8px 0; font-size:20px; color:#1e3a8a; font-weight:600; }
+
+  .apply-link {
+    margin-top:auto; padding:10px 18px; font-size:15px; font-weight:600;
+    color:white; background:linear-gradient(90deg,#1e3a8a,#2563eb);
+    border-radius:25px; text-decoration:none; transition:all 0.3s; display:inline-block;
+  }
+  .apply-link:hover { background:linear-gradient(90deg,#2563eb,#1e40af); transform:scale(1.05); }
+
+  .bottom-bar { background:#1e3a8a; height:60px; margin-top:auto; }
+
+  /* Modal Styling */
+  .modal {
+    display: none;
+    position: fixed; z-index:1000; left:0; top:0;
+    width:100%; height:100%; overflow:auto;
+    background-color: rgba(0,0,0,0.6);
+    align-items:center; justify-content:center;
+  }
+  .modal-content {
+    background:white; padding:25px; border-radius:12px;
+    width:90%; max-width:500px; text-align:center;
+    box-shadow:0 6px 20px rgba(0,0,0,0.25);
+    animation:fadeIn 0.3s ease;
+  }
+  .modal-content h2 { margin-bottom:15px; color:#1e3a8a; }
+  .modal-content p { color:#374151; font-size:16px; }
+  .close-btn {
+    background:#ef4444; color:white; border:none; padding:8px 16px; border-radius:8px; cursor:pointer; margin-top:20px; font-size:14px;
+  }
+  .close-btn:hover { background:#dc2626; }
+  @keyframes fadeIn { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="top-bar">
+    <a href="/temp/user_home/" class="back-arrow"><i class="fa fa-arrow-left"></i></a>
+    <span>Akshaya Services</span>
+  </div>
+
+  <div class="page-title">
+    <i class="fa fa-plus-circle"></i> Explore Services
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" onkeyup="searchServices()" placeholder="Search for services...">
+    <i class="fa fa-search"></i>
+  </div>
+
+  <div class="services-grid" id="servicesList">
+    {% for i in se %}
+      <div class="card" data-title="{{ i.service_type|escapejs }}" data-desc="{{ i.description|escapejs }}">
+        <img src="{% static 'ak.png' %}" alt="Akshaya Logo">
+        <h3>{{ i.service_type }}</h3>
+        <a href="{% url 'post_serviceRequest' id=i.service_id %}" class="apply-link">Apply Now</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- Modal Structure -->
+<div id="serviceModal" class="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <button class="close-btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  // Search filter
+  function searchServices() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+    for (let i = 0; i < cards.length; i++) {
+      let title = cards[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+      cards[i].style.display = title.includes(input) ? "flex" : "none";
+    }
+  }
+
+  // Modal handling
+  const modal = document.getElementById("serviceModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDesc = document.getElementById("modalDesc");
+
+  function openModal(title, desc) {
+    modalTitle.innerText = title;
+    modalDesc.innerText = desc;
+    modal.style.display = "flex";
+  }
+
+  function closeModal() {
+    modal.style.display = "none";
+  }
+
+  // Attach click event to cards, excluding Apply button
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.apply-link')) return; // don't open modal when clicking Apply
+      openModal(card.dataset.title, card.dataset.desc);
+    });
+  });
+
+  // Close modal when clicking outside
+  window.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+</script>
+</body>
+</html>

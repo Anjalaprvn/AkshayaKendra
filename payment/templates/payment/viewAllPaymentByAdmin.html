@@ -1,0 +1,162 @@
+{% extends "temp/admin_home.html" %}
+{% block content %}
+
+<style>
+  .main {
+    margin-left: 260px; /* Sidebar width */
+    flex: 1;
+    padding: 40px 60px;
+    min-height: 100vh;
+    background: #f9fcff;
+    animation: fadeIn 0.8s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    text-align: center;
+    color: #004aad;
+    margin-bottom: 20px;
+  }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filters input {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+
+  /* Table */
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    min-width: 600px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+  th {
+    background-color: #004aad;
+    color: white;
+  }
+  tr:nth-child(even) { background-color: #f0f6ff; }
+  tr:hover { background-color: #dbe9ff; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    tr {
+      margin-bottom: 15px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 10px;
+    }
+    td {
+      padding: 8px 12px;
+      text-align: right;
+      position: relative;
+      border-bottom: 1px solid #eee;
+    }
+    td::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 10px;
+      font-weight: bold;
+      color: #004aad;
+    }
+    td:last-child { border-bottom: none; }
+  }
+</style>
+
+<div class="main">
+  <h2>All Payments</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search payments...">
+    <input type="date" id="date-filter" placeholder="Filter by date">
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <table id="payment-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Application ID</th>
+          <th>Service Type</th>
+          <th>Transaction ID</th>
+          <th>Total Amount (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in payments %}
+        <tr>
+          <td data-label="Date">{{ i.date|date:"Y-m-d" }}</td>
+          <td data-label="Application ID">{{ i.application.application_id }}</td>
+          <td data-label="Service Type">{{ i.application.service.service_type }}</td>
+          <td data-label="Transaction ID">{{ i.payment_id }}</td>
+          <td data-label="Total Amount">₹{{ i.application.service.total_fee }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5">No payments found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const searchInput = document.getElementById('search');
+const dateInput = document.getElementById('date-filter');
+const table = document.getElementById('payment-table');
+const tbody = table.querySelector('tbody');
+
+function filterTable() {
+  const filterText = searchInput.value.toLowerCase();
+  const filterDate = dateInput.value;
+  const rows = tbody.querySelectorAll('tr');
+
+  rows.forEach(row => {
+    const cells = row.querySelectorAll('td');
+    if (cells.length === 0) return;
+
+    const textMatch = Array.from(cells).some(td => td.innerText.toLowerCase().includes(filterText));
+    const rowDate = cells[0].innerText.split(" ")[0];
+    const dateMatch = !filterDate || rowDate === filterDate;
+
+    row.style.display = (textMatch && dateMatch) ? '' : 'none';
+  });
+}
+
+searchInput.addEventListener('input', filterTable);
+dateInput.addEventListener('change', filterTable);
+</script>
+
+{% endblock %}

@@ -1,0 +1,196 @@
+<!-- Compact Akshaya Profile Template -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKSHAYA - User Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      font-family: Arial, sans-serif;
+    }
+
+    .top-bar {
+      background: #0057b8;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .profile-container {
+      width: 95%;
+      max-width: 700px;
+      margin: 90px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .user-avatar {
+      width: 90px;
+      height: 90px;
+      background: #0057b8;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 35px;
+      margin: 0 auto;
+      border: 4px solid white;
+      margin-top: -60px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .user-name {
+      text-align: center;
+      font-size: 24px;
+      margin-top: 10px;
+      color: #003d82;
+      font-weight: 700;
+    }
+
+    .user-contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .user-contact span {
+      background: #e8f1ff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section {
+      background: #f7f9fc;
+      margin-top: 20px;
+      padding: 15px;
+      border-left: 4px solid #0057b8;
+      border-radius: 8px;
+    }
+
+    .section h3 {
+      margin: 0 0 10px 0;
+      color: #0057b8;
+      font-size: 18px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .item {
+      flex: 1;
+      min-width: 200px;
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .item label {
+      font-size: 12px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    .item p {
+      margin: 5px 0 0;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      padding: 12px 25px;
+      background: #0057b8;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="/temp/user_home/" style="color:white;"><i class="fas fa-arrow-left"></i></a>
+    <strong>AKSHAYA</strong>
+  </div>
+
+  <div class="profile-container">
+    <div class="user-avatar">{{ user.firstname|slice:":1"|upper }}{{ user.lastname|slice:":1"|upper }}</div>
+    <h1 class="user-name">{{ user.firstname }} {{ user.lastname }}</h1>
+
+    <div class="user-contact">
+      <span><i class="fas fa-phone"></i> {{ user.mobile }}</span>
+      <span><i class="fas fa-envelope"></i> {{ user.email }}</span>
+      <span><i class="fas fa-venus-mars"></i> {{ user.gender|title }}</span>
+    </div>
+
+    <!-- Personal Info -->
+    <div class="section">
+      <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+      <div class="row">
+        <div class="item"><label>First Name</label><p>{{ user.firstname }}</p></div>
+        <div class="item"><label>Last Name</label><p>{{ user.lastname }}</p></div>
+      </div>
+      <div class="row">
+        <div class="item"><label>Gender</label><p>{{ user.gender|title }}</p></div>
+        <div class="item"><label>DOB</label><p>{{ user.dob|date:"d M Y" }}</p></div>
+      </div>
+    </div>
+
+    <!-- Address Info -->
+    <div class="section">
+      <h3><i class="fas fa-home"></i> Address Information</h3>
+      <div class="row">
+        <div class="item"><label>House</label><p>{{ user.house }}</p></div>
+        <div class="item"><label>Place</label><p>{{ user.place }}</p></div>
+      </div>
+      <div class="row">
+        <div class="item"><label>District</label><p>{{ user.district }}</p></div>
+        <div class="item"><label>Pincode</label><p>{{ user.pincode }}</p></div>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="section">
+      <h3><i class="fas fa-address-book"></i> Contact Information</h3>
+      <div class="row">
+        <div class="item"><label>Mobile</label><p>{{ user.mobile }}</p></div>
+        <div class="item"><label>Email</label><p>{{ user.email }}</p></div>
+      </div>
+    </div>
+
+    <!-- Edit Button -->
+    <div class="action-buttons">
+      <a href="{% url 'edit_profile' %}" class="btn-primary"><i class="fas fa-edit"></i> Edit Profile</a>
+    </div>
+  </div>
+</body>
+</html>
